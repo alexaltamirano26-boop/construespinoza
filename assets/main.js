@@ -1,0 +1,263 @@
+/* ConstruEspinoza – interacciones */
+
+/* ===== CONFIGURACIÓN =====
+   WHATSAPP: número en formato internacional sin "+" ni espacios (p. ej. "593991234567").
+             Si se rellena, aparece el botón de WhatsApp y el formulario envía por WhatsApp.
+   FORM_ENDPOINT: URL de un servicio de formularios (p. ej. Formspree) que reenvía a su correo.
+   CONTACT_EMAIL: abre el programa de correo del visitante con el mensaje listo.
+   Prioridad: FORM_ENDPOINT → WHATSAPP → CONTACT_EMAIL → Messenger. */
+const WHATSAPP = "";
+const FORM_ENDPOINT = "";
+const CONTACT_EMAIL = "";
+const MESSENGER_URL = "https://m.me/100047026526222";
+
+/* Botones de WhatsApp (ocultos hasta configurar el número) */
+if (WHATSAPP) {
+  const wa = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hola ConstruEspinoza, quisiera información sobre ");
+  document.querySelectorAll("[data-wa]").forEach((el) => { el.href = wa; el.hidden = false; });
+  document.querySelectorAll("[data-wa-row]").forEach((el) => { el.hidden = false; });
+}
+
+document.documentElement.classList.add("js");
+
+/* Títulos: revelar línea por línea */
+document.querySelectorAll("main h2.reveal:not(.small-h)").forEach((h) => {
+  h.innerHTML = h.innerHTML.split(/<br\s*\/?>/i).map((l, i) => `<span class="ln"><span style="transition-delay:${i * 90}ms">${l}</span></span>`).join("");
+  h.classList.add("lines");
+});
+
+/* Header */
+const header = document.querySelector(".site-header");
+const navList = document.getElementById("nav-list");
+const mobileBar = document.querySelector(".mobile-bar");
+const contactSec = document.getElementById("contacto");
+let lastY = 0;
+const onScroll = () => {
+  const y = window.scrollY;
+  header.classList.toggle("scrolled", y > 20);
+  // Header beim Runterscrollen ausblenden, beim Hochscrollen zeigen
+  const jEl = document.querySelector(".journey");
+  const inJourney = jEl && y < jEl.offsetTop + jEl.offsetHeight - innerHeight;
+  if (!navList.classList.contains("open")) header.classList.toggle("hidden", !inJourney && y > 400 && y > lastY);
+  lastY = y;
+  if (mobileBar) {
+    const r = contactSec.getBoundingClientRect();
+    const inContact = r.top < innerHeight && r.bottom > 0;
+    mobileBar.classList.toggle("show", window.scrollY > innerHeight * 0.6 && !inContact && !inJourney);
+  }
+};
+onScroll();
+window.addEventListener("scroll", onScroll, { passive: true });
+
+/* Menú móvil */
+const toggle = document.querySelector(".nav-toggle");
+const setMenu = (open) => {
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.querySelector(".sr").textContent = open ? "Cerrar menú" : "Abrir menú";
+  navList.classList.toggle("open", open);
+  header.classList.toggle("menu-open", open);
+  if (open) header.classList.remove("hidden");
+  document.body.style.overflow = open ? "hidden" : "";
+};
+toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+navList.addEventListener("click", (e) => { if (e.target.closest("a") && !document.querySelector(".pt")) setMenu(false); });
+document.addEventListener("pt:covered", () => { if (navList.classList.contains("open")) setMenu(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && navList.classList.contains("open")) { setMenu(false); toggle.focus(); } });
+
+/* Animación al desplazarse */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reveals = document.querySelectorAll(".reveal, .img-reveal");
+if ("IntersectionObserver" in window && !reduce) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      const siblings = [...en.target.parentElement.children].filter((c) => c.classList.contains("reveal") || c.classList.contains("img-reveal"));
+      en.target.style.transitionDelay = Math.min(siblings.indexOf(en.target), 5) * 70 + "ms";
+      en.target.classList.add("in");
+      io.unobserve(en.target);
+    });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  reveals.forEach((el) => io.observe(el));
+} else reveals.forEach((el) => el.classList.add("in"));
+
+/* Enlace activo en la navegación */
+const links = [...document.querySelectorAll('.nav a[href^="#"]:not(.btn)')];
+const spy = new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (en.isIntersecting) links.forEach((a) => a.classList.toggle("active", a.hash === "#" + en.target.id));
+  });
+}, { rootMargin: "-45% 0px -50% 0px" });
+document.querySelectorAll("main section[id]").forEach((s) => spy.observe(s));
+
+/* Filtros de proyectos */
+const chips = document.querySelectorAll(".chip");
+const items = document.querySelectorAll(".g-item");
+chips.forEach((chip) => chip.addEventListener("click", () => {
+  chips.forEach((c) => { c.classList.toggle("is-active", c === chip); c.setAttribute("aria-pressed", String(c === chip)); });
+  const f = chip.dataset.filter;
+  items.forEach((it) => it.classList.toggle("hide", f !== "all" && it.dataset.cat !== f));
+}));
+
+/* Lightbox */
+const lb = document.getElementById("lightbox");
+const lbImg = lb.querySelector("img");
+const lbCap = lb.querySelector("figcaption");
+let current = 0, lastFocus = null;
+const visibleBtns = () => [...document.querySelectorAll(".g-item:not(.hide) .g-btn")];
+const show = (i) => {
+  const btns = visibleBtns();
+  current = (i + btns.length) % btns.length;
+  const b = btns[current], img = b.querySelector("img");
+  lbImg.src = b.dataset.full; lbImg.alt = img.alt;
+  lbCap.textContent = b.querySelector(".g-cap").innerText.replace(/\n+/g, " · ");
+};
+const openLb = (btn) => { lastFocus = btn; show(visibleBtns().indexOf(btn)); lb.hidden = false; document.body.style.overflow = "hidden"; lb.querySelector(".lb-close").focus(); };
+const closeLb = () => { lb.hidden = true; document.body.style.overflow = ""; lastFocus && lastFocus.focus(); };
+document.querySelectorAll(".g-btn").forEach((b) => b.addEventListener("click", () => openLb(b)));
+/* Proyectos seleccionados: abren la misma imagen de la galería */
+document.querySelectorAll(".sel-btn").forEach((s) => s.addEventListener("click", () => {
+  document.querySelector('.chip[data-filter="all"]').click();
+  const g = document.querySelector('.g-btn[data-full="' + s.dataset.full + '"]');
+  if (g) { openLb(g); lastFocus = s; }
+}));
+lb.querySelector(".lb-close").addEventListener("click", closeLb);
+lb.querySelector(".lb-prev").addEventListener("click", () => show(current - 1));
+lb.querySelector(".lb-next").addEventListener("click", () => show(current + 1));
+lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+document.addEventListener("keydown", (e) => {
+  if (lb.hidden) return;
+  if (e.key === "Escape") closeLb();
+  if (e.key === "ArrowLeft") show(current - 1);
+  if (e.key === "ArrowRight") show(current + 1);
+  if (e.key === "Tab") { // mantener el foco dentro del diálogo
+    const f = [...lb.querySelectorAll("button")];
+    const i = f.indexOf(document.activeElement);
+    e.preventDefault();
+    f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+  }
+});
+
+/* Formulario de contacto */
+const form = document.getElementById("contact-form");
+const status = form.querySelector(".form-status");
+const rules = {
+  "f-name": (v) => v.trim().length >= 2 || "Por favor, indique su nombre.",
+  "f-phone": (v) => /^[+\d][\d\s()-]{6,}$/.test(v.trim()) || "Indique un número de teléfono válido.",
+  "f-mail": (v) => !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) || "El correo electrónico no es válido.",
+  "f-msg": (v) => v.trim().length >= 10 || "Cuéntenos brevemente su proyecto (mín. 10 caracteres).",
+};
+const check = (id) => {
+  const el = document.getElementById(id);
+  const res = id === "f-ok" ? (el.checked || "Debe aceptar la política de privacidad.") : rules[id](el.value);
+  const ok = res === true;
+  el.setAttribute("aria-invalid", String(!ok));
+  const err = document.getElementById(id + "-err");
+  err.textContent = ok ? "" : res;
+  ok ? el.removeAttribute("aria-describedby") : el.setAttribute("aria-describedby", id + "-err");
+  return ok;
+};
+[...Object.keys(rules), "f-ok"].forEach((id) => {
+  const el = document.getElementById(id);
+  el.addEventListener("blur", () => { if (el.value || el.type === "checkbox") check(id); });
+  el.addEventListener("input", () => { if (el.getAttribute("aria-invalid") === "true") check(id); });
+});
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const ids = [...Object.keys(rules), "f-ok"];
+  const results = ids.map(check);
+  if (results.includes(false)) { document.getElementById(ids[results.indexOf(false)]).focus(); return; }
+
+  const d = Object.fromEntries(new FormData(form));
+  const text = `Consulta desde la web\nNombre: ${d.nombre}\nTeléfono: ${d.telefono}\nCorreo: ${d.email || "-"}\nServicio: ${d.servicio}\n\n${d.mensaje}`;
+  const btn = form.querySelector("button[type=submit]");
+
+  if (FORM_ENDPOINT) {
+    btn.disabled = true; status.textContent = "Enviando…";
+    try {
+      const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) });
+      if (!r.ok) throw new Error();
+      form.reset(); status.textContent = "¡Gracias! Recibimos su consulta y le contactaremos pronto.";
+    } catch {
+      status.innerHTML = 'No se pudo enviar. Llámenos al <a href="tel:+59322633278">+593 2-263-3278</a>.';
+    } finally { btn.disabled = false; }
+  } else if (WHATSAPP) {
+    window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+    status.textContent = "Se abrió WhatsApp con su mensaje listo para enviar.";
+  } else if (CONTACT_EMAIL) {
+    location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Consulta: " + d.servicio)}&body=${encodeURIComponent(text)}`;
+    status.textContent = "Se abrió su programa de correo con el mensaje listo para enviar.";
+  } else {
+    try { await navigator.clipboard.writeText(text); } catch {}
+    status.innerHTML = `Su mensaje fue copiado. <a href="${MESSENGER_URL}" target="_blank" rel="noopener">Abra Messenger</a> y péguelo, o llámenos al <a href="tel:+59322633278">+593 2-263-3278</a>.`;
+    window.open(MESSENGER_URL, "_blank", "noopener");
+  }
+});
+
+/* Recorrido: al desplazarse, la cámara entra en cada espacio (zoom + fundido) */
+const journey = document.querySelector(".journey");
+if (journey && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const zoom = journey.querySelector(".hero-zoom");
+  const stage = journey.querySelector(".hero-stage");
+  const heroUi = [...journey.querySelectorAll(".hero-cardwrap, .hero-bottom, .hero-shade, .hero-ill, .hero-zoom .hdot")];
+  const scriptEl = journey.querySelector(".script");
+  const scenes = [zoom, ...journey.querySelectorAll(".scene")];
+  const hud = journey.querySelector(".hud");
+  const hudN = hud.querySelector(".hud-n b");
+  const hudT = hud.querySelector(".hud-t");
+  const dotsList = journey.querySelector(".hud-dots");
+  const dots = [...dotsList.children];
+  const skip = journey.querySelector(".hud-skip");
+  const names = ["Inicio", "Techos", "Paredes", "Pisos"];
+  const N = scenes.length;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  let cur = -1, ticking = false;
+
+  const render = () => {
+    ticking = false;
+    const total = journey.offsetHeight - innerHeight;
+    const p = clamp(-journey.getBoundingClientRect().top / total, 0, 1);
+    const raw = p * (N - 1);
+    const i0 = Math.min(Math.floor(raw), N - 2);
+    const s = i0 + clamp((raw - i0 - 0.1) / 0.8, 0, 1); // pequeñas pausas en cada espacio
+
+    scenes.forEach((el, i) => {
+      const d = s - i;
+      let sc, op;
+      if (d >= 0) { sc = i === N - 1 ? 1 : 1 + 0.9 * ease(clamp(d, 0, 1)); op = d < 1 ? 1 : 0; }
+      else { const e = clamp(d + 1, 0, 1); sc = 1.35 - 0.35 * ease(e); op = smooth(0.42, 0.88, e); }
+      el.style.transform = `scale(${sc.toFixed(4)})`;
+      if (i > 0) {
+        el.style.opacity = op.toFixed(3);
+        el.style.visibility = op > 0.001 ? "visible" : "hidden";
+        el.classList.toggle("on", d > -0.15 && d < 0.3);
+      } else el.style.visibility = op ? "visible" : "hidden";
+    });
+
+    const ui = 1 - smooth(0, 0.28, s);
+    heroUi.forEach((el) => (el.style.opacity = ui.toFixed(3)));
+    scriptEl.style.filter = `opacity(${ui.toFixed(3)})`;
+    stage.style.opacity = (1 - smooth(0.12, 0.5, s)).toFixed(3);
+
+    const show = s > 0.35 && p < 1;
+    hud.classList.toggle("show", s > 0.35);
+    dotsList.classList.toggle("show", s > 0.2);
+    skip.classList.toggle("show", show);
+    const k = Math.round(s);
+    if (k !== cur) {
+      cur = k;
+      hudN.textContent = String(k).padStart(2, "0");
+      hudT.textContent = names[k] || "";
+      hudN.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: 550, easing: "cubic-bezier(.22,.8,.24,1)" });
+      dots.forEach((dot, j) => dot.classList.toggle("on", j === k));
+    }
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(render); } }, { passive: true });
+  addEventListener("resize", render);
+  render();
+}
+
+/* Tras saltar a una sección con la transición, mostrar el encabezado */
+document.addEventListener("pt:jumped", () => { lastY = scrollY; header.classList.remove("hidden"); });
