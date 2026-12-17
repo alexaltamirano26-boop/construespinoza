@@ -938,3 +938,19 @@ html.pt-in main{transform:none;opacity:1;transition:transform .7s cubic-bezier(.
  .svc-th img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.9)}
  .svc-th small{position:absolute;left:0;right:0;bottom:0;padding:.15rem .25rem;font-size:.42rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8);background:rgba(0,0,0,.45);text-align:center}
 }
+
+/* BA: hero depth on mouse move (desktop) */
+@media (hover:hover) and (pointer:fine) and (min-width:821px){
+ .hero-bg picture,.hero-front picture{display:block;width:100%;height:100%;scale:1.03;translate:calc(var(--mx,0) * -12px) calc(var(--my,0) * -8px);transition:translate .9s cubic-bezier(.2,.85,.2,1)}
+ .giant{translate:calc(var(--mx,0) * 22px) calc(var(--my,0) * 12px);transition:translate .9s cubic-bezier(.2,.85,.2,1)}
+ .hero-cardwrap{translate:calc(var(--mx,0) * -26px) calc(var(--my,0) * -16px);transition:translate .9s cubic-bezier(.2,.85,.2,1)}
+}
+
+/* BC: sliding active pill in desktop nav */
+@media (min-width:1025px){
+ .nav ul{position:relative}
+ .nav-pill{position:absolute;left:0;top:0;height:0;border-radius:999px;background:var(--text);z-index:0;pointer-events:none;transition:transform .6s cubic-bezier(.2,.85,.2,1),width .6s cubic-bezier(.2,.85,.2,1),opacity .3s;opacity:0}
+ .nav ul.has-pill a{position:relative;z-index:1;background:transparent!important;transition:color .4s,border-color .4s}
+ .nav ul.has-pill a.active{color:var(--bg);border-color:transparent}
+}
+@media (max-width:1024px){.nav-pill{display:none}}

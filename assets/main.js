@@ -432,3 +432,30 @@ document.querySelectorAll("#contact-form .field input:not([type=checkbox]):not([
 
 /* AU: add thumbnails from data-img */
 document.querySelectorAll(".svc[data-img]").forEach((a) => { const w = document.createElement("span"); w.className = "svc-th"; w.setAttribute("aria-hidden", "true"); const im = document.createElement("img"); im.alt = ""; im.loading = "lazy"; im.decoding = "async"; im.src = a.dataset.img; w.append(im); if (a.hasAttribute("data-ill")) { const l = document.createElement("small"); l.textContent = "Ilustrativa"; w.append(l); } a.append(w); });
+
+/* BA: hero mouse parallax */
+(() => { const h = document.querySelector(".hero"); if (!h || !matchMedia("(hover:hover) and (pointer:fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let raf = 0, mx = 0, my = 0;
+  addEventListener("pointermove", (e) => { if (scrollY > innerHeight * 1.2) return; mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1;
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; h.style.setProperty("--mx", mx.toFixed(3)); h.style.setProperty("--my", my.toFixed(3)); }); }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", () => { h.style.setProperty("--mx", 0); h.style.setProperty("--my", 0); }); })();
+
+/* BB: lightbox opens from the clicked picture */
+(() => { const lb = document.getElementById("lightbox"); if (!lb || !matchMedia("(min-width:821px)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const img = lb.querySelector(".lb-stage img") || lb.querySelector("img"); let from = null;
+  document.addEventListener("click", (e) => { const b = e.target.closest(".g-btn, .sel-btn"); if (!b || b.closest(".lb-thumbs")) return; const i = b.querySelector("img"); from = i ? i.getBoundingClientRect() : null; }, true);
+  new MutationObserver(() => { if (lb.hidden || !from) return; const f = from; from = null;
+    const go = () => { const t = img.getBoundingClientRect(); if (!t.width) return; img.getAnimations().forEach((a) => a.cancel()); img.style.animation = "none";
+      const sx = f.width / t.width, sy = f.height / t.height, s = Math.max(sx, sy);
+      img.animate([{ transformOrigin: "0 0", transform: `translate(${f.left - t.left}px,${f.top - t.top}px) scale(${sx},${sy})`, clipPath: "inset(0)" , opacity: 1 }, { transformOrigin: "0 0", transform: "none", clipPath: "inset(0)", opacity: 1 }], { duration: 650, easing: "cubic-bezier(.2,.85,.2,1)" });
+      lb.querySelectorAll("figcaption, .lb-thumbs, .lb-count, .lb-nav, .lb-close").forEach((el, k) => el.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 450, delay: 300 + k * 40, easing: "ease-out", fill: "backwards" }));
+      };
+    img.complete ? requestAnimationFrame(go) : img.addEventListener("load", () => requestAnimationFrame(go), { once: true }); }).observe(lb, { attributes: true, attributeFilter: ["hidden"] }); })();
+
+/* BC: nav pill follows the active section */
+(() => { const ul = document.getElementById("nav-list"); if (!ul || !matchMedia("(min-width:1025px)").matches) return;
+  const pill = document.createElement("li"); pill.className = "nav-pill"; pill.setAttribute("aria-hidden", "true"); ul.prepend(pill); ul.classList.add("has-pill");
+  const place = () => { const a = ul.querySelector("a.active"); if (!a || a.offsetParent === null) { pill.style.opacity = 0; return; }
+    pill.style.opacity = 1; pill.style.width = a.offsetWidth + "px"; pill.style.height = a.offsetHeight + "px"; pill.style.transform = `translate(${a.offsetLeft}px,${a.offsetTop}px)`; };
+  new MutationObserver(place).observe(ul, { subtree: true, attributes: true, attributeFilter: ["class"] });
+  addEventListener("resize", place); document.fonts && document.fonts.ready.then(place); place(); })();
