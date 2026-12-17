@@ -459,3 +459,10 @@ document.querySelectorAll(".svc[data-img]").forEach((a) => { const w = document.
     pill.style.opacity = 1; pill.style.width = a.offsetWidth + "px"; pill.style.height = a.offsetHeight + "px"; pill.style.transform = `translate(${a.offsetLeft}px,${a.offsetTop}px)`; };
   new MutationObserver(place).observe(ul, { subtree: true, attributes: true, attributeFilter: ["class"] });
   addEventListener("resize", place); document.fonts && document.fonts.ready.then(place); place(); })();
+
+/* BF: on computers, clicking the phone number copies it */
+(() => { if (!matchMedia("(hover:hover) and (pointer:fine)").matches || !navigator.clipboard) return;
+  const t = document.createElement("div"); t.className = "copy-toast"; t.setAttribute("role", "status"); document.body.append(t); let tm;
+  document.querySelectorAll('.big-phone, .ft-cols a[href^="tel:"]').forEach((a) => { if (a.classList.contains("big-phone")) a.dataset.copyHint = "Clic para copiar el número";
+    a.addEventListener("click", (e) => { e.preventDefault(); const num = a.getAttribute("href").replace("tel:", "");
+      navigator.clipboard.writeText("+593 2-263-3278").then(() => { t.textContent = "Número copiado: +593 2-263-3278"; t.classList.add("on"); clearTimeout(tm); tm = setTimeout(() => t.classList.remove("on"), 2400); }).catch(() => { location.href = "tel:" + num; }); }); }); })();
