@@ -199,7 +199,7 @@ const journey = document.querySelector(".journey");
 if (journey && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const zoom = journey.querySelector(".hero-zoom");
   const stage = journey.querySelector(".hero-stage");
-  const heroUi = [...journey.querySelectorAll(".hero-cardwrap, .hero-bottom, .hero-shade, .hero-ill, .hero-zoom .hdot")];
+  const heroUi = [...journey.querySelectorAll(".hero-cardwrap, .hero-bottom, .hero-shade, .hero-ill, .hero-hint, .hero-zoom .hdot")];
   const scriptEl = journey.querySelector(".script");
   const scenes = [zoom, ...journey.querySelectorAll(".scene")];
   const hud = journey.querySelector(".hud");
@@ -297,4 +297,29 @@ document.addEventListener("pt:jumped", () => { lastY = scrollY; header.classList
     a.addEventListener("mouseleave", () => peek.classList.remove("on"));
     a.addEventListener("mousemove", (e) => { x = e.clientX + 170; y = e.clientY; if (!raf) raf = requestAnimationFrame(loop); });
   });
+})();
+
+/* Cursor acompañante */
+(() => {
+  const cur = document.querySelector(".cursor");
+  if (!cur || !matchMedia("(hover:hover) and (pointer:fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let x = -100, y = -100, cx = -100, cy = -100;
+  addEventListener("mousemove", (e) => { x = e.clientX; y = e.clientY; cur.classList.add("on");
+    const t = e.target.closest(".g-btn, .sel-btn, a, button, label, input, textarea");
+    cur.classList.toggle("view", !!(t && t.matches(".g-btn, .sel-btn")));
+    cur.classList.toggle("link", !!(t && !t.matches(".g-btn, .sel-btn")));
+  }, { passive: true });
+  document.addEventListener("mouseleave", () => cur.classList.remove("on"));
+  const loop = () => { cx += (x - cx) * 0.22; cy += (y - cy) * 0.22; cur.style.transform = `translate3d(${cx}px,${cy}px,0)`; requestAnimationFrame(loop); };
+  loop();
+})();
+
+/* Barra de progreso */
+(() => {
+  const bar = document.querySelector(".progress");
+  if (!bar) return;
+  let t = false;
+  const set = () => { t = false; const m = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${m > 0 ? (scrollY / m).toFixed(4) : 0})`; };
+  addEventListener("scroll", () => { if (!t) { t = true; requestAnimationFrame(set); } }, { passive: true });
+  set();
 })();
