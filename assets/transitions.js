@@ -10,8 +10,8 @@
   const label = pt.querySelector(".pt-label span");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  const COVER = reduce ? 0 : 950;
-  const LEAVE = reduce ? 0 : 1000;
+  const COVER = reduce ? 0 : 400;
+  const LEAVE = reduce ? 0 : 480;
   let busy = false;
 
   const names = { top: "Inicio", inicio: "Inicio", servicios: "Servicios", proyectos: "Proyectos",
@@ -42,7 +42,7 @@
     const heroImg = document.querySelector(".hero-bg img");
     const loaded = heroImg && !heroImg.complete ? new Promise((r) => { heroImg.onload = heroImg.onerror = r; }) : Promise.resolve();
     root.classList.add("pt-loading");
-    await Promise.all([Promise.race([loaded, wait(2500)]), wait(reduce ? 0 : 1100)]);
+    await Promise.all([Promise.race([loaded, wait(1200)]), wait(reduce ? 0 : 450)]);
     root.classList.remove("pt-loading");
     root.classList.add("ready");
     await leave();
@@ -74,7 +74,7 @@
       else target.scrollIntoView({ behavior: "instant", block: "start" });
       history.pushState(null, "", url.hash);
       requestAnimationFrame(() => document.dispatchEvent(new CustomEvent("pt:jumped")));
-      await wait(reduce ? 0 : 150);
+      await wait(reduce ? 0 : 40);
       await leave();
       busy = false;
     } else {

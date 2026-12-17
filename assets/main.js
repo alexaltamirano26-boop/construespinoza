@@ -210,6 +210,14 @@ if (journey && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const skip = journey.querySelector(".hud-skip");
   const names = ["Inicio", "Techos", "Paredes", "Pisos"];
   const N = scenes.length;
+  const inners = scenes.map((el, i) => {
+    if (i === 0) return el;
+    const inn = document.createElement("div");
+    inn.className = "scene-in";
+    while (el.firstChild) inn.appendChild(el.firstChild);
+    el.appendChild(inn);
+    return inn;
+  });
   const shades = scenes.map((el) => { const sh = document.createElement("div"); sh.className = "scene-shade"; el.appendChild(sh); return sh; });
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -241,12 +249,13 @@ if (journey && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
         vis = e > 0;
       }
       const st = el.style;
-      st.transform = `scale(${sc.toFixed(4)})`;
       st.visibility = vis ? "visible" : "hidden";
       if (i > 0) {
-        st.clipPath = clip > 0.01 ? `inset(${clip.toFixed(2)}% 0 0 0)` : "none";
+        const c = clip.toFixed(3);
+        st.transform = `translate3d(0,${c}%,0)`;
+        inners[i].style.transform = `translate3d(0,-${c}%,0) scale(${sc.toFixed(4)})`;
         el.classList.toggle("on", d > -0.15 && d < 0.3);
-      }
+      } else st.transform = `scale(${sc.toFixed(4)})`;
       shades[i].style.opacity = dim.toFixed(3);
     });
 
