@@ -5,7 +5,7 @@
 - `privacidad.html` – Datenschutzerklärung (Platzhalter in Orange ausfüllen)
 - `404.html` – Fehlerseite
 - `assets/styles.css` – Design · `assets/main.js` – Funktionen · `assets/img/` – Fotos · `assets/fonts/` – Schriften
-- `robots.txt`, `sitemap.xml` – für Google (DOMINIO durch die echte Domain ersetzen)
+- `robots.txt`, `sitemap.xml` – für Google (aktuell mit der GitHub-Adresse; bei eigener Domain dort ersetzen)
 
 ## Einstellungen (oben in `assets/main.js`)
 | Einstellung | Wirkung |
