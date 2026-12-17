@@ -323,3 +323,29 @@ document.addEventListener("pt:jumped", () => { lastY = scrollY; header.classList
   addEventListener("scroll", () => { if (!t) { t = true; requestAnimationFrame(set); } }, { passive: true });
   set();
 })();
+
+/* R: hero letters */
+(() => { const g = document.querySelector(".giant [aria-hidden]"); if (!g || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  g.innerHTML = [...g.textContent].map((c, i) => `<span class="gc"><b style="--i:${i}">${c}</b></span>`).join(""); g.parentElement.classList.add("chars"); })();
+
+/* S: split heading lines into words */
+document.querySelectorAll("h2.lines .ln>span").forEach((s, li) => {
+  let n = li * 2; const walk = (node) => { [...node.childNodes].forEach((c) => {
+    if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach((t) => { if (!t) return; if (/^\s+$/.test(t)) { f.append(t); return; } const w = document.createElement("span"); w.className = "w"; w.innerHTML = `<i style="--w:${n++}"></i>`; w.firstChild.textContent = t; f.append(w); }); c.replaceWith(f); }
+    else if (c.nodeType === 1 && c.tagName !== "BR") { if (c.classList.contains("sc")) { const w = document.createElement("span"); w.className = "w"; const i = document.createElement("i"); i.style.setProperty("--w", n++); c.replaceWith(w); i.append(c); w.append(i); } else walk(c); } }); };
+  walk(s); });
+
+/* T: parallax */
+(() => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const els = [...document.querySelectorAll(".about-img, .showcase, .sel-img")]; els.forEach((e) => e.classList.add("px"));
+  let tick = false; const run = () => { tick = false; const vh = innerHeight;
+    els.forEach((e) => { const r = e.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return;
+      const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2); e.style.setProperty("--par", (p * -r.height * .06).toFixed(1) + "px"); }); };
+  addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(run); } }, { passive: true });
+  els.forEach((e) => e.addEventListener("transitionend", () => e.classList.add("go"), { once: true })); run(); })();
+
+/* U: magnetic buttons */
+if (matchMedia("(hover:hover) and (pointer:fine)").matches) document.querySelectorAll(".btn-box, .hr-cta").forEach((b) => {
+  b.style.transition += ",translate .5s cubic-bezier(.2,.85,.2,1)";
+  b.addEventListener("pointermove", (e) => { const r = b.getBoundingClientRect(); b.style.translate = `${((e.clientX - r.left) / r.width - .5) * 10}px ${((e.clientY - r.top) / r.height - .5) * 8}px`; });
+  b.addEventListener("pointerleave", () => { b.style.translate = ""; }); });
