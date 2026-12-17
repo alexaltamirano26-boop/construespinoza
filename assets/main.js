@@ -419,3 +419,16 @@ document.querySelectorAll("#contact-form .field input:not([type=checkbox]):not([
       const t = Math.min(1, Math.max(0, (vh * .85 - r.top) / (vh * .5 + r.height * .3))); const n = Math.round(t * ws.length);
       ws.forEach((w, i) => w.classList.toggle("on", i < n)); }); };
   addEventListener("scroll", () => { if (!q) { q = true; requestAnimationFrame(up); } }, { passive: true }); addEventListener("resize", up); up(); })();
+
+/* AT: gallery swipe progress */
+(() => { const g = document.querySelector(".gallery"); if (!g) return;
+  const bar = document.createElement("div"); bar.className = "g-bar"; bar.setAttribute("aria-hidden", "true"); bar.innerHTML = '<span><b>01</b> / <em>10</em></span><i><b></b></i><span>Desliza →</span>'; g.after(bar);
+  const up = () => { const it = [...g.querySelectorAll(".g-item:not(.hide)")]; if (!it.length) return; const max = g.scrollWidth - g.clientWidth;
+    const p = max > 0 ? g.scrollLeft / max : 1; const idx = Math.min(it.length, Math.round(p * (it.length - 1)) + 1);
+    bar.style.setProperty("--gp", Math.max(.06, (idx) / it.length)); bar.querySelector("span b").textContent = String(idx).padStart(2, "0"); bar.querySelector("em").textContent = String(it.length).padStart(2, "0"); bar.querySelector("em").style.fontStyle = "normal"; };
+  g.addEventListener("scroll", () => requestAnimationFrame(up), { passive: true });
+  document.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => { g.scrollTo({ left: 0 }); setTimeout(up, 50); }));
+  addEventListener("resize", up); up(); })();
+
+/* AU: add thumbnails from data-img */
+document.querySelectorAll(".svc[data-img]").forEach((a) => { const w = document.createElement("span"); w.className = "svc-th"; w.setAttribute("aria-hidden", "true"); const im = document.createElement("img"); im.alt = ""; im.loading = "lazy"; im.decoding = "async"; im.src = a.dataset.img; w.append(im); if (a.hasAttribute("data-ill")) { const l = document.createElement("small"); l.textContent = "Ilustrativa"; w.append(l); } a.append(w); });
