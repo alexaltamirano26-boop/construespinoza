@@ -284,3 +284,17 @@ if (journey && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
 
 /* Tras saltar a una sección con la transición, mostrar el encabezado */
 document.addEventListener("pt:jumped", () => { lastY = scrollY; header.classList.remove("hidden"); });
+
+/* Vista previa de servicios que sigue al cursor */
+(() => {
+  const peek = document.querySelector(".svc-peek");
+  if (!peek || !matchMedia("(hover:hover)").matches) return;
+  const img = peek.querySelector("img");
+  let x = 0, y = 0, cx = 0, cy = 0, raf = 0;
+  const loop = () => { cx += (x - cx) * 0.18; cy += (y - cy) * 0.18; peek.style.left = cx + "px"; peek.style.top = cy + "px"; raf = Math.abs(x - cx) + Math.abs(y - cy) > 0.5 ? requestAnimationFrame(loop) : 0; };
+  document.querySelectorAll(".svc").forEach((a) => {
+    a.addEventListener("mouseenter", (e) => { img.src = a.dataset.img; peek.classList.toggle("ill", a.hasAttribute("data-ill")); if (!peek.classList.contains("on")) { cx = x = e.clientX + 170; cy = y = e.clientY; } peek.classList.add("on"); });
+    a.addEventListener("mouseleave", () => peek.classList.remove("on"));
+    a.addEventListener("mousemove", (e) => { x = e.clientX + 170; y = e.clientY; if (!raf) raf = requestAnimationFrame(loop); });
+  });
+})();
