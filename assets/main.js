@@ -349,3 +349,32 @@ if (matchMedia("(hover:hover) and (pointer:fine)").matches) document.querySelect
   b.style.transition += ",translate .5s cubic-bezier(.2,.85,.2,1)";
   b.addEventListener("pointermove", (e) => { const r = b.getBoundingClientRect(); b.style.translate = `${((e.clientX - r.left) / r.width - .5) * 10}px ${((e.clientY - r.top) / r.height - .5) * 8}px`; });
   b.addEventListener("pointerleave", () => { b.style.translate = ""; }); });
+
+/* V: marquee, faster while scrolling, follows scroll direction */
+(() => { const t = document.querySelector(".mq-track"); if (!t) return; const red = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let x = 0, v = 0, dir = 1, ly = scrollY, w = 0, vis = false; const set = t.firstElementChild;
+  const measure = () => { w = set.offsetWidth; }; measure(); addEventListener("resize", measure);
+  new IntersectionObserver((e) => { vis = e[0].isIntersecting; }).observe(t);
+  addEventListener("scroll", () => { const d = scrollY - ly; ly = scrollY; if (d) dir = d > 0 ? 1 : -1; v = Math.min(Math.abs(d) * .25, 14); }, { passive: true });
+  const loop = () => { if (vis && !red) { x -= (0.6 + v) * dir; v *= .92; if (x <= -w) x += w; if (x > 0) x -= w; t.style.transform = `translate3d(${x}px,0,0)`; } requestAnimationFrame(loop); }; loop(); })();
+
+/* W: lightbox counter, thumbnails, direction, swipe */
+(() => { const lb = document.getElementById("lightbox"), img = lb.querySelector(".lb-stage img"), th = lb.querySelector(".lb-thumbs"), cnt = lb.querySelector(".lb-count");
+  let last = -1;
+  const sync = () => { const btns = [...document.querySelectorAll(".g-item:not(.hide) .g-btn")]; const src = img.getAttribute("src"); const i = btns.findIndex((b) => b.dataset.full === src);
+    if (th.childElementCount !== btns.length || th.dataset.k !== btns.map((b) => b.dataset.full).join()) { th.dataset.k = btns.map((b) => b.dataset.full).join();
+      th.innerHTML = btns.map((b, k) => `<li><button aria-label="Imagen ${k + 1}"><img src="${b.querySelector("img").src}" alt=""></button></li>`).join("");
+      th.querySelectorAll("button").forEach((t, k) => t.addEventListener("click", () => btns[k].click() || null)); }
+    th.querySelectorAll("button").forEach((t, k) => t.setAttribute("aria-current", k === i)); const cur = th.children[i]; cur && cur.scrollIntoView({ block: "nearest", inline: "center" });
+    cnt.querySelector("b").textContent = String(i + 1).padStart(2, "0"); cnt.querySelector("span").textContent = String(btns.length).padStart(2, "0");
+    img.classList.toggle("prev", last > -1 && (i < last && !(last === btns.length - 1 && i === 0) || (i === btns.length - 1 && last === 0)));
+    img.style.animation = "none"; img.offsetWidth; img.style.animation = ""; last = i; };
+  new MutationObserver(sync).observe(img, { attributes: true, attributeFilter: ["src"] });
+  new MutationObserver(() => { if (lb.hidden) last = -1; }).observe(lb, { attributes: true, attributeFilter: ["hidden"] });
+  let sx = null; lb.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", (e) => { if (sx === null) return; const d = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(d) > 50) lb.querySelector(d < 0 ? ".lb-next" : ".lb-prev").click(); }); })();
+
+/* X: mark filled valid fields */
+document.querySelectorAll("#contact-form .field input:not([type=checkbox]):not([type=radio]), #contact-form .field textarea").forEach((el) => {
+  const f = el.closest(".field"); const up = () => f.classList.toggle("ok", el.value.trim().length > (el.tagName === "TEXTAREA" ? 9 : 1) && el.checkValidity());
+  el.addEventListener("input", up); el.addEventListener("blur", up); });
