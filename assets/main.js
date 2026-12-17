@@ -412,7 +412,7 @@ document.querySelectorAll("#contact-form .field input:not([type=checkbox]):not([
 
 /* AP: scroll-highlighted paragraphs */
 (() => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const ps = [...document.querySelectorAll("#nosotros .about-copy > p:not(.kicker), #servicios .intro > p")];
+  const ps = [...document.querySelectorAll("#nosotros .about-copy > p:not(.kicker), #servicios .intro > p:not(.kicker)")];
   const sets = ps.map((p) => { p.classList.add("hl"); p.innerHTML = p.textContent.trim().split(/\s+/).map((w) => `<span class="hl-w">${w}</span>`).join(" "); return [p, [...p.querySelectorAll(".hl-w")]]; });
   let q = false; const up = () => { q = false; const vh = innerHeight;
     sets.forEach(([p, ws]) => { const r = p.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return;
