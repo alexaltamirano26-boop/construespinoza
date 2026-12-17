@@ -391,3 +391,16 @@ document.querySelectorAll("#contact-form .field input:not([type=checkbox]):not([
     if (!el) { const intro = s.querySelector(".intro"); if (!intro) return; el = document.createElement("p"); el.className = "kicker intro-k"; el.textContent = label; intro.prepend(el); if (window.__io) window.__io.observe(el); }
     const txt = el.textContent; el.classList.add("sec-idx"); el.innerHTML = `<span class="ix">${n}</span><span class="ixl" aria-hidden="true"></span><span>${txt}</span>`;
     const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { el.classList.add("drawn"); io.disconnect(); } }, { rootMargin: "0px 0px -10% 0px" }); io.observe(el); }); })();
+
+/* AF: smooth gallery filtering (FLIP) */
+(() => { const gal = document.querySelector(".gallery"); if (!gal || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const items = [...gal.querySelectorAll(".g-item")];
+  document.addEventListener("click", (e) => { const chip = e.target.closest(".chip"); if (!chip || chip.classList.contains("is-active")) return;
+    const before = new Map(items.map((it) => [it, it.classList.contains("hide") ? null : it.getBoundingClientRect()]));
+    requestAnimationFrame(() => {
+      items.forEach((it) => { if (it.classList.contains("hide")) return; const a = before.get(it), b = it.getBoundingClientRect();
+        it.getAnimations().forEach((x) => x.cancel());
+        if (!a) { it.animate([{ opacity: 0, transform: "translateY(30px) scale(.96)" }, { opacity: 1, transform: "none" }], { duration: 650, delay: 120 + Math.random() * 120, easing: "cubic-bezier(.2,.85,.2,1)", fill: "backwards" }); return; }
+        const dx = a.left - b.left, dy = a.top - b.top, sx = a.width / b.width, sy = a.height / b.height;
+        if (Math.abs(dx) + Math.abs(dy) < 1 && Math.abs(sx - 1) < .01) return;
+        it.animate([{ transformOrigin: "0 0", transform: `translate(${dx}px,${dy}px) scale(${sx},${sy})` }, { transformOrigin: "0 0", transform: "none" }], { duration: 700, easing: "cubic-bezier(.2,.85,.2,1)" }); }); }); }, true); })();
