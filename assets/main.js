@@ -409,3 +409,13 @@ document.querySelectorAll("#contact-form .field input:not([type=checkbox]):not([
 (() => { const s = document.querySelector(".cta"); if (!s || matchMedia("(prefers-reduced-motion: reduce)").matches) return; let q = false;
   const up = () => { q = false; const r = s.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height * .5))); s.style.setProperty("--cp", p.toFixed(4)); };
   addEventListener("scroll", () => { if (!q) { q = true; requestAnimationFrame(up); } }, { passive: true }); up(); })();
+
+/* AP: scroll-highlighted paragraphs */
+(() => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const ps = [...document.querySelectorAll("#nosotros .about-copy > p:not(.kicker), #servicios .intro > p")];
+  const sets = ps.map((p) => { p.classList.add("hl"); p.innerHTML = p.textContent.trim().split(/\s+/).map((w) => `<span class="hl-w">${w}</span>`).join(" "); return [p, [...p.querySelectorAll(".hl-w")]]; });
+  let q = false; const up = () => { q = false; const vh = innerHeight;
+    sets.forEach(([p, ws]) => { const r = p.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return;
+      const t = Math.min(1, Math.max(0, (vh * .85 - r.top) / (vh * .5 + r.height * .3))); const n = Math.round(t * ws.length);
+      ws.forEach((w, i) => w.classList.toggle("on", i < n)); }); };
+  addEventListener("scroll", () => { if (!q) { q = true; requestAnimationFrame(up); } }, { passive: true }); addEventListener("resize", up); up(); })();
