@@ -378,3 +378,16 @@ if (matchMedia("(hover:hover) and (pointer:fine)").matches) document.querySelect
 document.querySelectorAll("#contact-form .field input:not([type=checkbox]):not([type=radio]), #contact-form .field textarea").forEach((el) => {
   const f = el.closest(".field"); const up = () => f.classList.toggle("ok", el.value.trim().length > (el.tagName === "TEXTAREA" ? 9 : 1) && el.checkValidity());
   el.addEventListener("input", up); el.addEventListener("blur", up); });
+
+/* Y: back-to-top ring */
+(() => { const t = document.querySelector(".to-top"); if (!t) return; let q = false;
+  const up = () => { q = false; const m = document.documentElement.scrollHeight - innerHeight; const y = scrollY; t.style.setProperty("--p", m > 0 ? (y / m).toFixed(4) : 0); t.classList.toggle("on", y > innerHeight * 3.6); };
+  addEventListener("scroll", () => { if (!q) { q = true; requestAnimationFrame(up); } }, { passive: true }); up(); })();
+
+/* Z: numbered labels 01-05 */
+(() => { const map = [["#servicios", "Servicios"], ["#proyectos", null], ["#nosotros", null], ["#galeria", null], ["#contacto", null]];
+  map.forEach(([id, label], i) => { const s = document.querySelector(id); if (!s) return; const n = String(i + 1).padStart(2, "0");
+    let el = s.querySelector(".kicker, h2.small-h");
+    if (!el) { const intro = s.querySelector(".intro"); if (!intro) return; el = document.createElement("p"); el.className = "kicker intro-k"; el.textContent = label; intro.prepend(el); if (window.__io) window.__io.observe(el); }
+    const txt = el.textContent; el.classList.add("sec-idx"); el.innerHTML = `<span class="ix">${n}</span><span class="ixl" aria-hidden="true"></span><span>${txt}</span>`;
+    const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { el.classList.add("drawn"); io.disconnect(); } }, { rootMargin: "0px 0px -10% 0px" }); io.observe(el); }); })();
