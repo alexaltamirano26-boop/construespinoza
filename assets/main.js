@@ -404,3 +404,8 @@ document.querySelectorAll("#contact-form .field input:not([type=checkbox]):not([
         const dx = a.left - b.left, dy = a.top - b.top, sx = a.width / b.width, sy = a.height / b.height;
         if (Math.abs(dx) + Math.abs(dy) < 1 && Math.abs(sx - 1) < .01) return;
         it.animate([{ transformOrigin: "0 0", transform: `translate(${dx}px,${dy}px) scale(${sx},${sy})` }, { transformOrigin: "0 0", transform: "none" }], { duration: 700, easing: "cubic-bezier(.2,.85,.2,1)" }); }); }); }, true); })();
+
+/* AH: CTA scroll zoom */
+(() => { const s = document.querySelector(".cta"); if (!s || matchMedia("(prefers-reduced-motion: reduce)").matches) return; let q = false;
+  const up = () => { q = false; const r = s.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height * .5))); s.style.setProperty("--cp", p.toFixed(4)); };
+  addEventListener("scroll", () => { if (!q) { q = true; requestAnimationFrame(up); } }, { passive: true }); up(); })();
