@@ -481,3 +481,17 @@ document.querySelectorAll(".svc[data-img]").forEach((a) => { const w = document.
 document.querySelectorAll('main img[loading="lazy"]').forEach((im) => { if (im.complete && im.naturalWidth) return; im.classList.add("ld-wait");
   const done = () => { im.classList.add("ld-fade"); requestAnimationFrame(() => im.classList.remove("ld-wait")); setTimeout(() => im.classList.remove("ld-fade"), 1000); };
   im.addEventListener("load", done, { once: true }); im.addEventListener("error", done, { once: true }); });
+
+/* BN: material tabs */
+(() => { const tabs = [...document.querySelectorAll(".mt-tab")]; if (!tabs.length) return; const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
+  const sel = (i, focus) => { tabs.forEach((t, k) => { const on = k === i; t.classList.toggle("on", on); t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; panels[k].hidden = !on; panels[k].classList.toggle("on", on); }); if (focus) tabs[i].focus(); const st = tabs[i].parentElement; if (st.scrollWidth > st.clientWidth) st.scrollTo({ left: tabs[i].offsetLeft - st.offsetLeft - 20, behavior: "smooth" }); };
+  tabs.forEach((t, i) => { t.addEventListener("click", () => sel(i)); t.addEventListener("keydown", (e) => { if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); sel((i + 1) % tabs.length, true); } if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); sel((i - 1 + tabs.length) % tabs.length, true); } }); });
+  sel(0); })();
+
+/* BV: soft light following the cursor outside the hero */
+(() => { if (!matchMedia("(hover:hover) and (pointer:fine) and (min-width:821px)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const g = document.createElement("div"); g.className = "glow"; g.setAttribute("aria-hidden", "true"); document.body.append(g);
+  const jr = document.querySelector(".journey"); let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y, run = false;
+  const tick = () => { x += (tx - x) * .12; y += (ty - y) * .12; g.style.transform = `translate3d(${x}px,${y}px,0)`; if (Math.abs(tx - x) + Math.abs(ty - y) > .5) requestAnimationFrame(tick); else run = false; };
+  addEventListener("pointermove", (e) => { tx = e.clientX; ty = e.clientY; const inHero = jr && jr.getBoundingClientRect().bottom > innerHeight * .5; g.classList.toggle("on", !inHero); if (!run) { run = true; requestAnimationFrame(tick); } }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", () => g.classList.remove("on")); })();
