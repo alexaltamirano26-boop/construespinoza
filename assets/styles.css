@@ -1029,3 +1029,26 @@ html.pt-in main{transform:none;opacity:1;transition:transform .7s cubic-bezier(.
  .glow{display:block;position:fixed;left:0;top:0;z-index:30;width:700px;height:700px;margin:-350px 0 0 -350px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(220,175,120,.09) 0%,rgba(220,175,120,.04) 35%,transparent 70%);mix-blend-mode:screen;opacity:0;transition:opacity .6s;will-change:transform}
  .glow.on{opacity:1}
 }
+
+/* BX: richer material tab change */
+.mt-panel.on{animation:none}
+.mt-panel.on .mt-img{animation:mtwipe 1s cubic-bezier(.7,0,.2,1) both}
+.mt-panel.on.back .mt-img{animation-name:mtwipeb}
+@keyframes mtwipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes mtwipeb{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.mt-panel.on .mt-txt>*{animation:mtup .8s cubic-bezier(.2,.85,.2,1) both}
+.mt-panel.on .mt-txt>*:nth-child(1){animation-delay:.25s}
+.mt-panel.on .mt-txt>*:nth-child(2){animation-delay:.33s}
+.mt-panel.on .mt-txt>*:nth-child(3){animation-delay:.41s}
+.mt-panel.on .mt-txt>*:nth-child(4){animation-delay:.49s}
+.mt-panel.on .mt-txt>*:nth-child(5){animation-delay:.57s}
+@keyframes mtup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mt-panel.on .mt-img,.mt-panel.on .mt-txt>*{animation:none}}
+
+/* BZ: service lines draw in */
+.js .svc-list.dl .svc{border-bottom-color:transparent}
+.js .svc-list.dl .svc::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,var(--accent),var(--line) 40%);transform:scaleX(0);transform-origin:left;transition:transform 1.3s cubic-bezier(.7,0,.2,1)}
+.js .svc-list.dl .svc.drawn::after{transform:none}
+.js .svc-list.dl .svc-n{transition:color .8s .4s}
+.js .svc-list.dl .svc:not(.drawn) .svc-n{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.js .svc-list.dl .svc::after{transform:none;transition:none}}

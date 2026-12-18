@@ -484,7 +484,7 @@ document.querySelectorAll('main img[loading="lazy"]').forEach((im) => { if (im.c
 
 /* BN: material tabs */
 (() => { const tabs = [...document.querySelectorAll(".mt-tab")]; if (!tabs.length) return; const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
-  const sel = (i, focus) => { tabs.forEach((t, k) => { const on = k === i; t.classList.toggle("on", on); t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; panels[k].hidden = !on; panels[k].classList.toggle("on", on); }); if (focus) tabs[i].focus(); const st = tabs[i].parentElement; if (st.scrollWidth > st.clientWidth) st.scrollTo({ left: tabs[i].offsetLeft - st.offsetLeft - 20, behavior: "smooth" }); };
+  const sel = (i, focus) => { const prev = tabs.findIndex(t => t.classList.contains("on")); tabs.forEach((t, k) => { const on = k === i; t.classList.toggle("on", on); t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; panels[k].hidden = !on; panels[k].classList.toggle("on", on); panels[k].classList.toggle("back", on && i < prev); }); if (focus) tabs[i].focus(); const st = tabs[i].parentElement; if (st.scrollWidth > st.clientWidth) st.scrollTo({ left: tabs[i].offsetLeft - st.offsetLeft - 20, behavior: "smooth" }); };
   tabs.forEach((t, i) => { t.addEventListener("click", () => sel(i)); t.addEventListener("keydown", (e) => { if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); sel((i + 1) % tabs.length, true); } if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); sel((i - 1 + tabs.length) % tabs.length, true); } }); });
   sel(0); })();
 
@@ -495,3 +495,12 @@ document.querySelectorAll('main img[loading="lazy"]').forEach((im) => { if (im.c
   const tick = () => { x += (tx - x) * .12; y += (ty - y) * .12; g.style.transform = `translate3d(${x}px,${y}px,0)`; if (Math.abs(tx - x) + Math.abs(ty - y) > .5) requestAnimationFrame(tick); else run = false; };
   addEventListener("pointermove", (e) => { tx = e.clientX; ty = e.clientY; const inHero = jr && jr.getBoundingClientRect().bottom > innerHeight * .5; g.classList.toggle("on", !inHero); if (!run) { run = true; requestAnimationFrame(tick); } }, { passive: true });
   document.documentElement.addEventListener("pointerleave", () => g.classList.remove("on")); })();
+
+// BZ: service lines draw in
+(() => {
+  const list = document.querySelector(".svc-list"); if (!list || !("IntersectionObserver" in window)) return;
+  if (getComputedStyle(list.querySelector(".svc")).position === "static") return;
+  list.classList.add("dl");
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const i = [...list.children].indexOf(e.target.closest("li") || e.target); setTimeout(() => e.target.classList.add("drawn"), 90 * Math.max(0, i % 3)); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
+  list.querySelectorAll(".svc").forEach(s => io.observe(s));
+})();
