@@ -466,3 +466,18 @@ document.querySelectorAll(".svc[data-img]").forEach((a) => { const w = document.
   document.querySelectorAll('.big-phone, .ft-cols a[href^="tel:"]').forEach((a) => { if (a.classList.contains("big-phone")) a.dataset.copyHint = "Clic para copiar el número";
     a.addEventListener("click", (e) => { e.preventDefault(); const num = a.getAttribute("href").replace("tel:", "");
       navigator.clipboard.writeText("+593 2-263-3278").then(() => { t.textContent = "Número copiado: +593 2-263-3278"; t.classList.add("on"); clearTimeout(tm); tm = setTimeout(() => t.classList.remove("on"), 2400); }).catch(() => { location.href = "tel:" + num; }); }); }); })();
+
+/* BJ: mark final form messages */
+(() => { const st = document.querySelector("#contact-form .form-status"); if (!st) return;
+  new MutationObserver(() => { const t = st.textContent.trim(); const done = t && !/^Enviando/.test(t) && !/^(Por favor|Revise|Corrija|No se pudo)/.test(t);
+    st.classList.remove("done"); if (done) { void st.offsetWidth; st.classList.add("done"); } }).observe(st, { childList: true, characterData: true, subtree: true }); })();
+
+/* BK: split footer heading into words */
+(() => { const h = document.querySelector(".ft-lead"); if (!h) return; let n = 0;
+  h.innerHTML = h.innerHTML.split(/<br\s*\/?>/i).map((l) => l.trim().split(/\s+/).map((w) => `<span class="fw"><i style="--w:${n++}">${w}</i></span>`).join(" ")).join("<br>");
+  const top = h.closest(".ft-top"); const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { h.classList.add("in"); top.classList.add("in"); io.disconnect(); } }, { rootMargin: "0px 0px -15% 0px" }); io.observe(h); })();
+
+/* BL: fade in lazy pictures when they arrive */
+document.querySelectorAll('main img[loading="lazy"]').forEach((im) => { if (im.complete && im.naturalWidth) return; im.classList.add("ld-wait");
+  const done = () => { im.classList.add("ld-fade"); requestAnimationFrame(() => im.classList.remove("ld-wait")); setTimeout(() => im.classList.remove("ld-fade"), 1000); };
+  im.addEventListener("load", done, { once: true }); im.addEventListener("error", done, { once: true }); });
