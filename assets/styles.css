@@ -1052,3 +1052,15 @@ html.pt-in main{transform:none;opacity:1;transition:transform .7s cubic-bezier(.
 .js .svc-list.dl .svc-n{transition:color .8s .4s}
 .js .svc-list.dl .svc:not(.drawn) .svc-n{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){.js .svc-list.dl .svc::after{transform:none;transition:none}}
+
+/* CC: room for six nav items */
+@media (min-width:1025px) and (max-width:1599px){.nav ul{gap:.3rem}.nav a{padding:.78rem .95rem;letter-spacing:.12em}}
+@media (min-width:1025px) and (max-width:1365px){.nav a{padding:.78rem .72rem;letter-spacing:.1em}}
+@media (min-width:1025px) and (max-width:1259px){.nav a{padding:.78rem .58rem}}
+
+/* CI: giant footer wordmark */
+.ft-word{margin:0;padding:1rem 0 0;display:flex;justify-content:space-between;font-stretch:62%;font-weight:200;font-size:clamp(3.2rem,13.2vw,13rem);line-height:.82;letter-spacing:0;color:transparent;-webkit-text-stroke:1px rgba(201,165,122,.45);user-select:none;overflow:hidden}
+.ft-word i{font-style:normal;display:inline-block;background:linear-gradient(180deg,rgba(220,191,152,.22),rgba(220,191,152,0) 85%);-webkit-background-clip:text;background-clip:text;transition:transform 1.2s cubic-bezier(.2,.85,.2,1),-webkit-text-stroke-color .6s;transition-delay:calc(var(--i) * 45ms)}
+.js .ft-word:not(.in) i{transform:translateY(105%)}
+@media (hover:hover){.ft-word i:hover{-webkit-text-stroke-color:var(--accent);transition-delay:0s}}
+@media (prefers-reduced-motion:reduce){.js .ft-word:not(.in) i{transform:none}}

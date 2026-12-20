@@ -504,3 +504,11 @@ document.querySelectorAll('main img[loading="lazy"]').forEach((im) => { if (im.c
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const i = [...list.children].indexOf(e.target.closest("li") || e.target); setTimeout(() => e.target.classList.add("drawn"), 90 * Math.max(0, i % 3)); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
   list.querySelectorAll(".svc").forEach(s => io.observe(s));
 })();
+
+// CI: footer wordmark rises in
+(() => {
+  const w = document.querySelector(".ft-word"); if (!w) return;
+  if (!("IntersectionObserver" in window)) { w.classList.add("in"); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { w.classList.add("in"); io.disconnect(); } }), { threshold: .35 });
+  io.observe(w);
+})();
