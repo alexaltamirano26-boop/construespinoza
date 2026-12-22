@@ -291,11 +291,12 @@ document.addEventListener("pt:jumped", () => { lastY = scrollY; header.classList
   if (!peek || !matchMedia("(hover:hover)").matches) return;
   const img = peek.querySelector("img");
   let x = 0, y = 0, cx = 0, cy = 0, raf = 0;
+  const at = (a) => { const r = a.getBoundingClientRect(); x = r.right - peek.offsetWidth / 2 - 20; y = r.top + r.height / 2; };
   const loop = () => { cx += (x - cx) * 0.18; cy += (y - cy) * 0.18; peek.style.left = cx + "px"; peek.style.top = cy + "px"; raf = Math.abs(x - cx) + Math.abs(y - cy) > 0.5 ? requestAnimationFrame(loop) : 0; };
   document.querySelectorAll(".svc").forEach((a) => {
-    a.addEventListener("mouseenter", (e) => { img.src = a.dataset.img; peek.classList.toggle("ill", a.hasAttribute("data-ill")); if (!peek.classList.contains("on")) { cx = x = e.clientX + 170; cy = y = e.clientY; } peek.classList.add("on"); });
+    a.addEventListener("mouseenter", (e) => { img.src = a.dataset.img; peek.classList.toggle("ill", a.hasAttribute("data-ill")); if (!peek.classList.contains("on")) { at(a); cx = x; cy = y; } at(a); if (!raf) raf = requestAnimationFrame(loop); peek.classList.add("on"); });
     a.addEventListener("mouseleave", () => peek.classList.remove("on"));
-    a.addEventListener("mousemove", (e) => { x = e.clientX + 170; y = e.clientY; if (!raf) raf = requestAnimationFrame(loop); });
+    a.addEventListener("mousemove", (e) => { at(a); if (!raf) raf = requestAnimationFrame(loop); });
   });
 })();
 

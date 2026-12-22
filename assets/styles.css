@@ -1241,3 +1241,40 @@ html:not(.js) .lz-panel>:not(.lz-ask,.lz-in){display:none}
 .mt.picked .mt-tab:not(.fits){opacity:.45}
 @media (max-width:1024px){.rm{grid-template-columns:1fr;align-items:start}.rm-bs{justify-content:flex-start}.mt-tab .fit{display:none}}
 @media (max-width:560px){.rm-bs{display:grid;grid-template-columns:1fr 1fr}.rm-b{padding:0 .6rem}}
+
+/* R22-N: closing picture and enquiry in one */
+.fin{position:relative;isolation:isolate;overflow:hidden;padding-bottom:clamp(6rem,10vw,9rem)}
+.fin .cta-bg{z-index:-1}
+.fin .cta-bg img{transform:none;object-position:30% 60%}
+.fin .cta-bg::after{background:linear-gradient(180deg,var(--bg) 0,rgba(12,10,8,.62) 22%,rgba(12,10,8,.5) 60%,rgba(12,10,8,.82))}
+.fin h2{font-size:clamp(3rem,6vw,5.6rem);line-height:.98}
+.fin h2 .sc{display:inline-block;font-family:"Pinyon",cursive;font-style:normal;text-transform:none;font-weight:400;color:var(--accent-2);font-size:.92em;letter-spacing:0;padding:0 .22em 0 .06em}
+.fin h2 .ln,.fin h2 .ln>span .w{overflow:visible;clip-path:inset(-.12em -1em -.05em -.3em)}
+.fin .contact .form{background:rgba(14,11,8,.94)}
+.fin .contact-list div,.fin .big-phone{border-color:rgba(243,232,217,.24)}
+.fin .contact-list dt{color:rgba(243,232,217,.78)}
+.fin .contact-list>div[hidden]+div{border-top:0}
+@media (max-width:820px){.fin .cta-ill{top:1.4rem;bottom:auto}.fin .cta-bg{bottom:auto;height:44rem}.fin .cta-bg img{object-position:40% 60%}.fin .cta-bg::after{background:linear-gradient(180deg,var(--bg) 0,rgba(12,10,8,.5) 25%,rgba(12,10,8,.6) 60%,var(--bg))}}
+
+/* R22-O: calm, readable labels instead of tiny spaced capitals */
+body :is(.kicker,.small-h,.arrow-link,.btn-box,.hr-link,.hr-cta,.mt-k,.mt-img span,.tag,.ba-l,.showcase.ba figcaption,.spot-legend,.stag,.hud-skip,.hud-ill,.hero-ill,.cta-ill,.svc-peek span,.more,.big-phone span,.contact-list dt,.field legend,.field label,.pills span,.ft-brand span,.ft-cols h3,.ft-bottom p,.ft-bottom a,.lightbox figcaption,.g-cap,.mb-call,.mobile-bar a,.nav-foot a){text-transform:none;letter-spacing:.005em}
+body :is(.kicker,.small-h,.mt-k,.contact-list dt,.field legend,.field label,.ft-cols h3,.big-phone span,.more,.lightbox figcaption){font-size:.95rem}
+body :is(.arrow-link,.btn-box,.hr-link,.hr-cta,.pills span,.hud-skip){font-size:.95rem}
+body :is(.tag,.ba-l,.stag,.spot-legend,.ft-brand span,.ft-bottom p,.ft-bottom a){font-size:.85rem}
+body :is(.mt-img span,.showcase.ba figcaption,.svc-peek span,.hud-ill,.hero-ill,.cta-ill){font-size:.8rem}
+body .gallery .g-cap{font-size:.85rem}body .gallery .g-item:not(.m22) .g-cap b{text-transform:none;letter-spacing:.005em;font-size:1.05rem;font-weight:500}
+@media (max-width:820px){body .gallery .m22 .g-cap b{letter-spacing:.005em;font-size:1.05rem;font-weight:500}.filters{flex-basis:100%}.rule-head{flex-wrap:wrap}}
+body .mt-txt .mt-k{font-size:.95rem;letter-spacing:.005em}
+body .svc-th small{text-transform:none;letter-spacing:0;font-size:.66rem}
+body :is(.mb-quote,a:has(+.mb-quote)){font-size:.98rem;letter-spacing:0;text-transform:none}
+.hud-k,.hud-t,.hud-dots span{text-transform:none;letter-spacing:.01em;font-size:.9rem}
+.ix{letter-spacing:.04em;font-size:.9rem}
+.btn-box span{padding:1rem 1.5rem}.btn-box i{letter-spacing:0}
+@media (min-width:1025px){.nav #nav-list a{font-size:.875rem;letter-spacing:0;text-transform:none;padding:.68rem 1.05rem}}
+@media (min-width:1025px) and (max-width:1365px){.nav #nav-list a{padding:.66rem .8rem}}
+@media (min-width:1025px) and (max-width:1259px){.nav #nav-list a{padding:.62rem .55rem;font-size:.82rem}.header-right{gap:1rem}.header-right .hr-cta{padding:.75rem 1rem}.header-right .hr-cta svg{display:none}}
+@media (max-width:820px){.hero-ill,.journey .hero-ill{font-size:.75rem}}
+
+/* R22-P: the photo sits beside the description, never on it */
+@media (min-width:1200px) and (hover:hover){.svc{grid-template-columns:4rem minmax(0,1.35fr) minmax(0,.9fr) 15rem}.svc-peek{width:240px}}
+@media (max-width:1199px){.svc-peek{display:none}}
