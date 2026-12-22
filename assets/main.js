@@ -166,10 +166,10 @@ form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const ids = [...Object.keys(rules), "f-ok"];
   const results = ids.map(check);
-  if (results.includes(false)) { document.getElementById(ids[results.indexOf(false)]).focus(); return; }
+  if (results.includes(false)) { const bad = document.getElementById(ids[results.indexOf(false)]); form.showStep?.(bad); bad.focus(); return; }
 
   const d = Object.fromEntries(new FormData(form));
-  const text = `Consulta desde la web\nNombre: ${d.nombre}\nTeléfono: ${d.telefono}\nCorreo: ${d.email || "-"}\nServicio: ${d.servicio}\n\n${d.mensaje}`;
+  const text = `Consulta desde la web\nNombre: ${d.nombre}\nTeléfono: ${d.telefono}\nCorreo: ${d.email || "-"}\nServicio: ${d.servicio}\nEspacio: ${d.espacio || "-"}\nSuperficie: ${d.superficie || "-"}\n\n${d.mensaje}`;
   const btn = form.querySelector("button[type=submit]");
 
   if (FORM_ENDPOINT) {
@@ -337,7 +337,7 @@ document.querySelectorAll("h2.lines .ln>span").forEach((s, li) => {
 
 /* T: parallax */
 (() => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const els = [...document.querySelectorAll(".about-img, .showcase, .sel-img")]; els.forEach((e) => e.classList.add("px"));
+  const els = [...document.querySelectorAll(".about-img, .sel-img")]; els.forEach((e) => e.classList.add("px"));
   let tick = false; const run = () => { tick = false; const vh = innerHeight;
     els.forEach((e) => { const r = e.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return;
       const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2); e.style.setProperty("--par", (p * -r.height * .06).toFixed(1) + "px"); }); };
@@ -385,7 +385,7 @@ document.querySelectorAll("#contact-form .field input:not([type=checkbox]):not([
   addEventListener("scroll", () => { if (!q) { q = true; requestAnimationFrame(up); } }, { passive: true }); up(); })();
 
 /* Z: numbered labels 01-05 */
-(() => { const map = [["#servicios", "Servicios"], ["#proyectos", null], ["#nosotros", null], ["#galeria", null], ["#contacto", null]];
+(() => { const map = [["#servicios", "Servicios"], ["#materiales", null], ["#proyectos", null], ["#nosotros", null], ["#galeria", null], ["#contacto", null]];
   map.forEach(([id, label], i) => { const s = document.querySelector(id); if (!s) return; const n = String(i + 1).padStart(2, "0");
     let el = s.querySelector(".kicker, h2.small-h");
     if (!el) { const intro = s.querySelector(".intro"); if (!intro) return; el = document.createElement("p"); el.className = "kicker intro-k"; el.textContent = label; intro.prepend(el); if (window.__io) window.__io.observe(el); }
@@ -512,3 +512,41 @@ document.querySelectorAll('main img[loading="lazy"]').forEach((im) => { if (im.c
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { w.classList.add("in"); io.disconnect(); } }), { threshold: .35 });
   io.observe(w);
 })();
+
+/* R18-A: plan / built slider */
+(() => { const f = document.querySelector(".ba"); if (!f) return;
+  const r = f.querySelector(".ba-r"), l1 = f.querySelector(".ba-l1"), l2 = f.querySelector(".ba-l2"), spots = [...f.querySelectorAll(".spot")];
+  let raf = 0, p = 45, sx = null;
+  const set = (v, sync = true) => { p = Math.min(100, Math.max(0, v)); f.style.setProperty("--p", p.toFixed(2) + "%");
+    if (sync) r.value = Math.round(p); r.setAttribute("aria-valuetext", Math.round(100 - p) + " % de la obra visible");
+    l1.style.opacity = p < 14 ? 0 : 1; l2.style.opacity = p > 86 ? 0 : 1;
+    const w = f.clientWidth; spots.forEach((s) => s.classList.toggle("off", s.offsetLeft / w * 100 < p + 1)); };
+  const stop = () => { cancelAnimationFrame(raf); f.classList.add("ran"); };
+  const at = (e) => { const b = f.getBoundingClientRect(); return (e.clientX - b.left) / b.width * 100; };
+  const glide = (to, ms) => { stop(); const a = p, t0 = performance.now(); const go = (t) => { const k = Math.min(1, (t - t0) / ms), q = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; set(a + (to - a) * q); if (k < 1) raf = requestAnimationFrame(go); }; raf = requestAnimationFrame(go); };
+  f.addEventListener("pointerdown", (e) => { if (e.button) return; f.setPointerCapture(e.pointerId); stop(); if (e.pointerType === "mouse") { f.classList.add("drag"); glide(at(e), 260); } else sx = e.clientX; });
+  f.addEventListener("pointermove", (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 10) { sx = null; f.classList.add("drag"); } if (!f.classList.contains("drag")) return; if (e.pointerType === "mouse" && Math.abs(e.movementX) < 1) return; stop(); set(at(e)); });
+  ["pointerup", "pointercancel"].forEach((n) => f.addEventListener(n, () => { sx = null; f.classList.remove("drag"); }));
+  r.addEventListener("input", () => { stop(); set(+r.value, false); });
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { set(45); return; }
+  set(100); const io = new IntersectionObserver((e) => { if (!e[0].isIntersecting) return; io.disconnect(); setTimeout(() => { if (!f.classList.contains("ran")) glide(45, 2200); }, 900); }, { threshold: .45 }); io.observe(f); })();
+
+/* R18-B: guided enquiry */
+(() => { const steps = [...form.querySelectorAll(".fs")]; if (!steps.length) return;
+  const nav = [...form.querySelectorAll(".fs-nav button")]; let cur = 0;
+  const val = (n) => form.querySelector(`input[name="${n}"]:checked`)?.value;
+  const sum = () => { const t = [val("servicio"), val("espacio"), val("superficie")]; form.querySelectorAll(".fs-sum").forEach((s, i) => { s.replaceChildren("Su consulta: "); const b = document.createElement("b"); b.textContent = t.slice(0, i ? 3 : 1).filter((v) => v && v !== "No lo sé").join(" · "); s.append(b); }); };
+  const go = (i, focus) => { cur = i; steps.forEach((s, k) => { s.classList.toggle("on", k === i); s.classList.toggle("past", k < i); });
+    nav.forEach((b, k) => { b.classList.toggle("on", k === i); b.classList.toggle("past", k < i); k === i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"); }); sum();
+    if (focus) { const t = form.getBoundingClientRect().top; if (t < 70) scrollBy({ top: t - 100, behavior: "smooth" }); steps[i].querySelector("input, textarea").focus({ preventScroll: true }); } };
+  const to = (i) => { if (i > 1 && cur < 2 && !check("f-msg")) { go(1); document.getElementById("f-msg").focus(); return; } go(i, true); };
+  form.showStep = (el) => go(steps.findIndex((s) => s.contains(el)));
+  nav.forEach((b, i) => b.addEventListener("click", () => to(i)));
+  form.querySelectorAll(".fs-next").forEach((b) => b.addEventListener("click", () => to(cur + 1)));
+  form.querySelectorAll(".fs-back").forEach((b) => b.addEventListener("click", () => to(cur - 1)));
+  form.addEventListener("change", sum); form.addEventListener("reset", () => setTimeout(() => go(0)));
+  /* los enlaces de servicios y materiales llegan con el servicio ya elegido */
+  document.querySelectorAll(".svc, .mt-txt .arrow-link").forEach((a) => { const name = (a.querySelector(".svc-t") || a.parentElement.querySelector("h3")).textContent.trim();
+    const r = [...form.querySelectorAll('input[name="servicio"]')].find((x) => x.value === name); if (r) a.addEventListener("click", () => { r.checked = true; go(1); }); });
+  if (matchMedia("(max-width:820px)").matches) document.querySelectorAll('.svc, .mt-txt .arrow-link, .mb-quote').forEach((a) => a.setAttribute("href", "#contact-form"));
+  go(0); })();

@@ -8,7 +8,6 @@
 <meta name="theme-color" content="#0c0a08">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#0c0a08">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ConstruEspinoza · Interiores en Quito">
 <meta property="og:description" content="Remodelación total, gypsum, PVC para techos y paredes, pisos flotantes y policarbonato en Quito.">
@@ -21,7 +20,8 @@
 <link rel="canonical" href="https://alexaltamirano26-boop.github.io/construespinoza/">
 <meta property="og:locale" content="es_EC">
 <link rel="preload" href="assets/fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/render-sala.webp" as="image">
+<link rel="preload" as="image" href="assets/img/render-sala-m.webp" media="(max-width:820px)">
+<link rel="preload" as="image" href="assets/img/render-sala.webp" imagesrcset="assets/img/render-sala-1600.webp 1600w, assets/img/render-sala.webp 2880w" imagesizes="max(100vw, 177.78vh)" media="(min-width:821px)">
 <link rel="stylesheet" href="assets/styles.css">
 <script type="application/ld+json">
 {
@@ -29,6 +29,8 @@
   "@type": "HomeAndConstructionBusiness",
   "name": "ConstruEspinoza",
   "description": "Diseño y construcción de espacios interiores: gypsum, PVC, pisos flotantes, policarbonato y remodelación total.",
+  "url": "https://alexaltamirano26-boop.github.io/construespinoza/",
+  "image": "https://alexaltamirano26-boop.github.io/construespinoza/assets/img/og.jpg",
   "telephone": "+593 2-263-3278",
   "address": { "@type": "PostalAddress", "addressLocality": "Quito", "addressCountry": "EC" },
   "areaServed": "Quito",
@@ -154,27 +156,30 @@
         <p class="reveal">Diseñamos el espacio y lo construimos con nuestro propio equipo: cielos rasos, paredes, pisos, cubiertas e iluminación. Local físico en Quito y personal calificado.</p>
       </div>
 
-      <figure class="showcase img-reveal">
-        <img src="assets/img/render-plano.webp" srcset="assets/img/render-plano-1600.webp 1600w, assets/img/render-plano.webp 2880w" sizes="(min-width:1100px) 1400px, 100vw" alt="Visualización ilustrativa: la misma sala como plano de líneas y como espacio terminado" loading="lazy" width="2880" height="1620">
-        <span class="split" aria-hidden="true"><b>Diseño</b><b>Construcción</b></span>
-        <div class="spot" data-dir="dr" style="--x:22%;--y:14%;--w:70px;--h:60px"><span class="dot"><i>1</i></span><span class="leg"></span><span class="tag">Cielo raso en gypsum</span></div>
-        <div class="spot" data-dir="ul" style="--x:79%;--y:24%;--w:90px;--h:60px"><span class="dot"><i>2</i></span><span class="leg"></span><span class="tag">Luz LED indirecta</span></div>
-        <div class="spot" data-dir="ur" style="--x:58%;--y:45%;--w:80px;--h:70px"><span class="dot"><i>3</i></span><span class="leg"></span><span class="tag">Paneles de pared</span></div>
-        <div class="spot" data-dir="ul" style="--x:78%;--y:88%;--w:110px;--h:60px"><span class="dot"><i>4</i></span><span class="leg"></span><span class="tag">Piso flotante</span></div>
+      <figure class="showcase ba img-reveal">
+        <img src="assets/img/render-restaurante-wide-1600.webp" srcset="assets/img/render-restaurante-wide-1600.webp 1600w, assets/img/render-restaurante-wide.webp 2880w" sizes="(min-width:821px) min(1400px, 92vw), 178vw" alt="Visualización ilustrativa: el espacio terminado, con cubierta de policarbonato, cielo raso en PVC tono madera, luz LED y piso flotante" loading="lazy" width="2880" height="1620">
+        <div class="ba-plan"><img src="assets/img/plano-restaurante.webp" srcset="assets/img/plano-restaurante-m.webp 1100w, assets/img/plano-restaurante.webp 2000w" sizes="(min-width:821px) min(1400px, 92vw), 178vw" alt="El mismo espacio dibujado como plano de líneas" loading="lazy" width="2000" height="1125"></div>
+        <span class="ba-l ba-l1" aria-hidden="true">Plano</span><span class="ba-l ba-l2" aria-hidden="true">Obra</span>
+        <div class="spot" data-dir="dr" style="--x:52%;--y:8%;--w:56px;--h:52px"><span class="dot"><i>1</i></span><span class="leg"></span><span class="tag">Policarbonato</span></div>
+        <div class="spot" data-dir="dr" style="--x:71%;--y:12%;--w:64px;--h:78px"><span class="dot"><i>2</i></span><span class="leg"></span><span class="tag">Cielo raso en PVC</span></div>
+        <div class="spot" data-dir="dr" style="--x:62%;--y:31.6%;--w:80px;--h:84px"><span class="dot"><i>3</i></span><span class="leg"></span><span class="tag">Luz LED indirecta</span></div>
+        <div class="spot" data-dir="ur" style="--x:52%;--y:91%;--w:80px;--h:56px"><span class="dot"><i>4</i></span><span class="leg"></span><span class="tag">Piso flotante</span></div>
+        <div class="ba-h" aria-hidden="true"><span><svg viewBox="0 0 28 12"><path d="M7 1 2 6l5 5M21 1l5 5-5 5"/></svg></span></div>
+        <input class="ba-r" type="range" min="0" max="100" value="45" step="1" aria-label="Comparar el plano con la obra terminada">
         <figcaption>Visualización ilustrativa</figcaption>
       </figure>
-      <ol class="spot-legend" aria-hidden="true"><li><i>1</i>Cielo raso en gypsum</li><li><i>2</i>Luz LED indirecta</li><li><i>3</i>Paneles de pared</li><li><i>4</i>Piso flotante</li></ol>
+      <ol class="spot-legend" aria-hidden="true"><li><i>1</i>Policarbonato</li><li><i>2</i>Cielo raso en PVC</li><li><i>3</i>Luz LED indirecta</li><li><i>4</i>Piso flotante</li></ol>
 
       <ul class="svc-list">
-        <li class="reveal"><a href="#contacto" class="svc" data-img="assets/img/render-plano-1600.webp" data-ill>
+        <li class="reveal"><a href="#contacto" class="svc" data-img="assets/img/render-plano-p.webp" data-ill>
           <span class="svc-n">01</span><span class="svc-t">Diseño de interiores</span><span class="svc-d">Distribución, materiales e iluminación pensados en conjunto.</span><span class="svc-a" aria-hidden="true">↗</span></a></li>
         <li class="reveal"><a href="#contacto" class="svc" data-img="assets/img/cielo-elipse.webp">
           <span class="svc-n">02</span><span class="svc-t">Gypsum</span><span class="svc-d">Cielos rasos con curvas, niveles e iluminación LED integrada.</span><span class="svc-a" aria-hidden="true">↗</span></a></li>
         <li class="reveal"><a href="#contacto" class="svc" data-img="assets/img/cielo-pvc-madera.webp">
           <span class="svc-n">03</span><span class="svc-t">PVC</span><span class="svc-d">Cielo raso y paneles de PVC para techos y paredes.</span><span class="svc-a" aria-hidden="true">↗</span></a></li>
-        <li class="reveal"><a href="#contacto" class="svc" data-img="assets/img/render-sala-1600.webp" data-ill>
+        <li class="reveal"><a href="#contacto" class="svc" data-img="assets/img/render-sala-p.webp" data-ill>
           <span class="svc-n">04</span><span class="svc-t">Pisos flotantes</span><span class="svc-d">Instalación rápida y limpia para renovar ambientes.</span><span class="svc-a" aria-hidden="true">↗</span></a></li>
-        <li class="reveal"><a href="#contacto" class="svc" data-img="assets/img/render-restaurante-wide-1600.webp" data-ill>
+        <li class="reveal"><a href="#contacto" class="svc" data-img="assets/img/render-restaurante-wide-p.webp" data-ill>
           <span class="svc-n">05</span><span class="svc-t">Policarbonato</span><span class="svc-d">Cubiertas que aprovechan la luz natural.</span><span class="svc-a" aria-hidden="true">↗</span></a></li>
         <li class="reveal"><a href="#contacto" class="svc" data-img="assets/img/estructura-cielo.webp">
           <span class="svc-n">06</span><span class="svc-t">Remodelación total</span><span class="svc-d">Coordinamos todos los trabajos de principio a fin.</span><span class="svc-a" aria-hidden="true">↗</span></a></li>
@@ -190,10 +195,10 @@
       <div class="mt">
         <ul class="mt-tabs" role="tablist" aria-label="Materiales"><li><button class="mt-tab on" role="tab" aria-selected="true" aria-controls="mt-p0" id="mt-t0"><b>01</b>Gypsum</button></li><li><button class="mt-tab" role="tab" aria-selected="false" aria-controls="mt-p1" id="mt-t1"><b>02</b>PVC</button></li><li><button class="mt-tab" role="tab" aria-selected="false" aria-controls="mt-p2" id="mt-t2"><b>03</b>Pisos flotantes</button></li><li><button class="mt-tab" role="tab" aria-selected="false" aria-controls="mt-p3" id="mt-t3"><b>04</b>Policarbonato</button></li></ul>
         <div class="mt-panels"><div class="mt-panel on" role="tabpanel" id="mt-p0" aria-labelledby="mt-t0">
-          <div class="mt-img"><img src="assets/img/cielo-elipse.webp" alt="" loading="lazy"></div>
+          <div class="mt-img"><img src="assets/img/hall-gypsum.webp" alt="Pasillo con cielo raso curvo de gypsum e iluminación LED" loading="lazy"></div>
           <div class="mt-txt"><h3>Gypsum</h3><p>Placas de yeso montadas sobre una estructura metálica. Se pueden curvar y escalonar, y permiten esconder la iluminación LED.</p><p class="mt-k">Ideal para</p><ul><li>Cielos rasos con diseño</li><li>Divisiones interiores</li><li>Luz indirecta</li></ul><a href="#contacto" class="arrow-link">Consultar por gypsum <i aria-hidden="true">→</i></a></div>
         </div><div class="mt-panel" role="tabpanel" id="mt-p1" aria-labelledby="mt-t1" hidden>
-          <div class="mt-img"><img src="assets/img/cielo-pvc-madera.webp" alt="" loading="lazy"></div>
+          <div class="mt-img"><img src="assets/img/cielo-pvc-madera.webp" alt="Habitación con cielo raso de PVC tono madera" loading="lazy"></div>
           <div class="mt-txt"><h3>PVC</h3><p>Paneles livianos que no absorben humedad y se limpian con facilidad. Hay acabados lisos y tipo madera.</p><p class="mt-k">Ideal para</p><ul><li>Techos y paredes</li><li>Cocinas y baños</li><li>Locales comerciales</li></ul><a href="#contacto" class="arrow-link">Consultar por PVC <i aria-hidden="true">→</i></a></div>
         </div><div class="mt-panel" role="tabpanel" id="mt-p2" aria-labelledby="mt-t2" hidden>
           <div class="mt-img"><img src="assets/img/render-sala-1600.webp" alt="" loading="lazy"><span>Imagen ilustrativa</span></div>
@@ -221,15 +226,15 @@
         <li class="reveal"><button class="sel-btn" data-full="assets/img/sala-eventos.webp">
           <span class="sel-img img-reveal"><img src="assets/img/sala-eventos.webp" alt="Sala de eventos con cielo raso de PVC y líneas de luz LED" loading="lazy" width="1078" height="806"></span>
           <span class="sel-num">01</span><span class="sel-title">Sala de eventos</span>
-          <span class="sel-meta">Cielo raso PVC / LED lineal</span><span class="sel-more">Ver proyecto <i aria-hidden="true">→</i></span></button></li>
+          <span class="sel-meta">Cielo raso PVC / LED lineal</span><span class="sel-more">Ver imagen <i aria-hidden="true">→</i></span></button></li>
         <li class="reveal"><button class="sel-btn" data-full="assets/img/hall-gypsum.webp">
           <span class="sel-img img-reveal"><img src="assets/img/hall-gypsum.webp" alt="Pasillo con cielo raso curvo de gypsum e iluminación LED" loading="lazy" width="930" height="1396"></span>
           <span class="sel-num">02</span><span class="sel-title">Ingreso y pasillo</span>
-          <span class="sel-meta">Gypsum curvo / LED indirecta</span><span class="sel-more">Ver proyecto <i aria-hidden="true">→</i></span></button></li>
+          <span class="sel-meta">Gypsum curvo / LED indirecta</span><span class="sel-more">Ver imagen <i aria-hidden="true">→</i></span></button></li>
         <li class="reveal"><button class="sel-btn" data-full="assets/img/restaurante-mural.webp">
           <span class="sel-img img-reveal"><img src="assets/img/restaurante-mural.webp" alt="Restaurante con paneles de PVC tono madera" loading="lazy" width="876" height="900"></span>
           <span class="sel-num">03</span><span class="sel-title">Restaurante</span>
-          <span class="sel-meta">Paneles PVC tono madera</span><span class="sel-more">Ver proyecto <i aria-hidden="true">→</i></span></button></li>
+          <span class="sel-meta">Paneles PVC tono madera</span><span class="sel-more">Ver imagen <i aria-hidden="true">→</i></span></button></li>
       </ul>
     </div>
   </section>
@@ -326,6 +331,36 @@
         </dl>
       </div>
       <form class="form reveal" id="contact-form" novalidate>
+        <ol class="fs-nav"><li><button type="button" data-go="0"><b>1</b>Servicio</button></li><li><button type="button" data-go="1"><b>2</b>Espacio</button></li><li><button type="button" data-go="2"><b>3</b>Sus datos</button></li></ol>
+        <div class="fs-wrap">
+        <div class="fs on">
+        <fieldset class="field">
+          <legend>¿Qué necesita?</legend>
+          <div class="pills big">
+            <label><input type="radio" name="servicio" value="Remodelación total" checked><span>Remodelación total</span></label>
+            <label><input type="radio" name="servicio" value="Gypsum"><span>Gypsum</span></label>
+            <label><input type="radio" name="servicio" value="PVC"><span>PVC</span></label>
+            <label><input type="radio" name="servicio" value="Pisos flotantes"><span>Pisos flotantes</span></label>
+            <label><input type="radio" name="servicio" value="Policarbonato"><span>Policarbonato</span></label>
+            <label><input type="radio" name="servicio" value="Diseño de interiores"><span>Diseño</span></label>
+            <label><input type="radio" name="servicio" value="Otro"><span>Otro</span></label>
+          </div>
+        </fieldset>
+          <button type="button" class="btn-box fs-next"><span>Continuar</span><i aria-hidden="true">→</i></button>
+        </div>
+        <div class="fs">
+        <p class="fs-sum"></p>
+        <fieldset class="field"><legend>Tipo de espacio</legend><div class="pills"><label><input type="radio" name="espacio" value="Vivienda"><span>Vivienda</span></label><label><input type="radio" name="espacio" value="Local comercial"><span>Local comercial</span></label><label><input type="radio" name="espacio" value="Oficina"><span>Oficina</span></label><label><input type="radio" name="espacio" value="Sala de eventos"><span>Sala de eventos</span></label><label><input type="radio" name="espacio" value="Otro"><span>Otro</span></label></div></fieldset>
+        <fieldset class="field"><legend>Superficie aproximada</legend><div class="pills"><label><input type="radio" name="superficie" value="Hasta 20 m²"><span>Hasta 20 m²</span></label><label><input type="radio" name="superficie" value="20 a 50 m²"><span>20 a 50 m²</span></label><label><input type="radio" name="superficie" value="50 a 100 m²"><span>50 a 100 m²</span></label><label><input type="radio" name="superficie" value="Más de 100 m²"><span>Más de 100 m²</span></label><label><input type="radio" name="superficie" value="No lo sé"><span>No lo sé</span></label></div></fieldset>
+        <div class="field">
+          <label for="f-msg">Su proyecto *</label>
+          <textarea id="f-msg" name="mensaje" rows="4" required placeholder="Ej.: cielo raso para una sala de 20 m²"></textarea>
+          <p class="err" id="f-msg-err"></p>
+        </div>
+          <div class="fs-btns"><button type="button" class="fs-back">← Atrás</button><button type="button" class="btn-box fs-next"><span>Continuar</span><i aria-hidden="true">→</i></button></div>
+        </div>
+        <div class="fs">
+        <p class="fs-sum"></p>
         <div class="field-row">
           <div class="field">
             <label for="f-name">Nombre *</label>
@@ -343,29 +378,14 @@
           <input id="f-mail" name="email" type="email" autocomplete="email">
           <p class="err" id="f-mail-err"></p>
         </div>
-        <fieldset class="field">
-          <legend>Servicio</legend>
-          <div class="pills">
-            <label><input type="radio" name="servicio" value="Remodelación total" checked><span>Remodelación total</span></label>
-            <label><input type="radio" name="servicio" value="Gypsum"><span>Gypsum</span></label>
-            <label><input type="radio" name="servicio" value="PVC"><span>PVC</span></label>
-            <label><input type="radio" name="servicio" value="Pisos flotantes"><span>Pisos flotantes</span></label>
-            <label><input type="radio" name="servicio" value="Policarbonato"><span>Policarbonato</span></label>
-            <label><input type="radio" name="servicio" value="Diseño de interiores"><span>Diseño</span></label>
-            <label><input type="radio" name="servicio" value="Otro"><span>Otro</span></label>
-          </div>
-        </fieldset>
-        <div class="field">
-          <label for="f-msg">Su proyecto *</label>
-          <textarea id="f-msg" name="mensaje" rows="4" required placeholder="Ej.: cielo raso para una sala de 20 m²"></textarea>
-          <p class="err" id="f-msg-err"></p>
-        </div>
         <div class="field check">
           <input type="checkbox" id="f-ok" name="privacidad" required>
           <label for="f-ok">Acepto que mis datos se usen para responder a mi consulta, según la <a href="privacidad.html">política de privacidad</a>.</label>
           <p class="err" id="f-ok-err"></p>
         </div>
-        <button type="submit" class="btn-box"><span>Enviar consulta</span><i aria-hidden="true">→</i></button>
+          <div class="fs-btns"><button type="button" class="fs-back">← Atrás</button><button type="submit" class="btn-box solid"><span>Enviar consulta</span><i aria-hidden="true">→</i></button></div>
+        </div>
+        </div>
         <p class="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
