@@ -130,7 +130,7 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft") show(current - 1);
   if (e.key === "ArrowRight") show(current + 1);
   if (e.key === "Tab") { // mantener el foco dentro del diálogo
-    const f = [...lb.querySelectorAll("button")];
+    const f = [...lb.querySelectorAll("button, .lb-ask")];
     const i = f.indexOf(document.activeElement);
     e.preventDefault();
     f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
@@ -463,7 +463,7 @@ document.querySelectorAll(".svc[data-img]").forEach((a) => { const w = document.
 /* BF: on computers, clicking the phone number copies it */
 (() => { if (!matchMedia("(hover:hover) and (pointer:fine)").matches || !navigator.clipboard) return;
   const t = document.createElement("div"); t.className = "copy-toast"; t.setAttribute("role", "status"); document.body.append(t); let tm;
-  document.querySelectorAll('.big-phone, .ft-cols a[href^="tel:"]').forEach((a) => { if (a.classList.contains("big-phone")) a.dataset.copyHint = "Clic para copiar el número";
+  document.querySelectorAll('.big-phone, .ft-tel, .ft-cols a[href^="tel:"]').forEach((a) => { if (a.classList.contains("big-phone")) a.dataset.copyHint = "Clic para copiar el número";
     a.addEventListener("click", (e) => { e.preventDefault(); const num = a.getAttribute("href").replace("tel:", "");
       navigator.clipboard.writeText("+593 2-263-3278").then(() => { t.textContent = "Número copiado: +593 2-263-3278"; t.classList.add("on"); clearTimeout(tm); tm = setTimeout(() => t.classList.remove("on"), 2400); }).catch(() => { location.href = "tel:" + num; }); }); }); })();
 
@@ -550,3 +550,26 @@ document.querySelectorAll('main img[loading="lazy"]').forEach((im) => { if (im.c
     const r = [...form.querySelectorAll('input[name="servicio"]')].find((x) => x.value === name); if (r) a.addEventListener("click", () => { r.checked = true; go(1); }); });
   if (matchMedia("(max-width:820px)").matches) document.querySelectorAll('.svc, .mt-txt .arrow-link, .mb-quote').forEach((a) => a.setAttribute("href", "#contact-form"));
   go(0); })();
+
+/* R20: fill the enquiry from other parts of the page */
+form.prefill = (service, text) => { const m = document.getElementById("f-msg"); const r = [...form.querySelectorAll('input[name="servicio"]')].find((x) => x.value === service); if (r) r.checked = true;
+  if (!m.value.trim() || m.value === m.dataset.auto) { m.value = m.dataset.auto = text; m.dispatchEvent(new Event("input", { bubbles: true })); } form.showStep?.(m); };
+
+/* R20-H: light simulator */
+(() => { const s = document.querySelector(".luz"); if (!s) return; const st = s.querySelector(".lz-stage"), bs = [...s.querySelectorAll(".lz-b")], dim = s.querySelector("input"), txt = s.querySelector(".lz-txt"); let z = 1;
+  bs.forEach((b) => { b.style.setProperty("--c", b.querySelector("i").style.background);
+    b.addEventListener("click", () => { bs.forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); txt.textContent = b.dataset.t;
+      const n = st.querySelector(`[data-k="${b.dataset.k}"]`); if (n.classList.contains("on")) return; const old = st.querySelector(".lz.on"); st.querySelectorAll(".lz:not(.lz-off)").forEach((l) => { if (l !== n && l !== old) l.style.zIndex = 0; }); old.style.zIndex = 1; n.style.zIndex = 2;
+      n.classList.add("on"); clearTimeout(z); z = setTimeout(() => st.querySelectorAll(".lz.on").forEach((l) => l !== n && l.classList.remove("on")), 1050);
+      if (+dim.value < 15) { dim.value = 100; set(); } }); });
+  const set = () => { const v = +dim.value; st.style.setProperty("--off", (1 - Math.pow(v / 100, .8)).toFixed(3)); dim.style.setProperty("--v", v + "%"); };
+  st.querySelector(".lz-off").style.zIndex = 3; dim.addEventListener("input", set);
+  s.querySelector(".lz-ask").addEventListener("click", () => { const b = s.querySelector(".lz-b.on"); form.prefill("Otro", "Me interesa iluminación LED: luz " + b.textContent.trim().toLowerCase() + "."); });
+  if (matchMedia("(max-width:820px)").matches) s.querySelector(".lz-ask").setAttribute("href", "#contact-form"); })();
+
+/* R20-I: "something like this" from the lightbox */
+(() => { const a = lb.querySelector(".lb-ask"), ref = form.querySelector(".fs-ref"), m = document.getElementById("f-msg"); if (!a) return;
+  a.addEventListener("click", () => { const b = visibleBtns()[current], name = b.querySelector(".g-cap b").textContent.trim(), sub = b.querySelector(".g-cap").textContent.replace(b.querySelector(".g-cap b").textContent, "").trim();
+    ref.querySelector("img").src = b.dataset.full; ref.querySelector("b").textContent = name; ref.hidden = false; lastFocus = null; closeLb();
+    form.prefill(b.closest(".g-item").dataset.cat === "pvc" ? "PVC" : "Gypsum", `Me gustaría algo parecido a "${name}" (${sub}) de su galería.`); });
+  const drop = () => { ref.hidden = true; if (m.value === m.dataset.auto) m.value = ""; }; ref.querySelector("button").addEventListener("click", () => { drop(); m.focus(); }); form.addEventListener("reset", () => { ref.hidden = true; }); })();
