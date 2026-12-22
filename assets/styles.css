@@ -970,8 +970,7 @@ html.pt-in main{transform:none;opacity:1;transition:transform .7s cubic-bezier(.
 /* BH: gallery focus on hover (desktop) */
 @media (hover:hover) and (min-width:821px){
  .gallery .g-btn img{transition:transform .7s var(--ease),opacity .5s,filter .5s}
- .gallery:hover .g-item:not(:hover) .g-btn img{opacity:.35;filter:grayscale(.6)}
- .gallery:hover .g-item:not(:hover) .g-cap{opacity:.4}
+ .gallery:has(.g-item:hover) .g-item:not(:hover) .g-btn img{opacity:.72}
  .g-cap{transition:opacity .5s}
  .g-item:hover .g-cap b{color:var(--accent-2)}
 }
@@ -1212,3 +1211,33 @@ html:not(.js) .lz-panel>:not(.lz-ask,.lz-in){display:none}
 .ft-tel{flex-direction:column;align-items:flex-start;gap:.5rem;letter-spacing:0;text-transform:none}
 .ft-tel span{font-size:.9rem;color:var(--accent)}
 .ft-tel b{font-stretch:62%;font-weight:300;font-size:clamp(2rem,3.6vw,3.2rem);line-height:1.1}
+
+/* R21-T: tour labels must not collide on phones */
+@media (max-width:820px){.hud-skip{bottom:calc(8.2rem + var(--bar))}}
+
+/* R21-K: the enquiry is only as tall as the current step */
+.js .fs-wrap{position:relative;display:block}
+.js .fs:not(.on){position:absolute;inset:0 0 auto}
+.fs>.btn-box,.fs-btns{margin-top:2.2rem}
+
+/* R21-L: one gallery */
+#galeria{scroll-margin-top:9rem}
+.filters .chip{font-size:.85rem;letter-spacing:.04em;text-transform:none;min-height:2.75rem}
+
+/* R21-M: from the need to the material */
+.rm{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:1.6rem 4rem;margin:0 0 clamp(2.6rem,4.5vw,4rem)}
+.rm[hidden]{display:none}
+.rm h3{margin:0;letter-spacing:.01em;font-stretch:62%;font-weight:200;font-size:clamp(2.6rem,5vw,4.6rem);line-height:1;text-transform:uppercase}
+.rm-bs{display:flex;flex-wrap:wrap;padding-bottom:.3rem;gap:.6rem;justify-content:flex-end}
+.rm-b{all:unset;box-sizing:border-box;cursor:pointer;min-height:3.2rem;padding:0 1.5rem;display:grid;place-items:center;border:1px solid var(--line-2);font-size:1rem;color:var(--text);transition:background .3s,color .3s,border-color .3s}
+.rm-b:hover{border-color:var(--accent)}
+.rm-b[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#17110a}
+.rm-b:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.rm-out{grid-column:1/-1;margin:0;font-size:1.05rem;color:var(--muted)}.rm-out b{font-weight:500;color:var(--accent-2)}
+.mt-tab{position:relative}
+.mt-tab .fit{align-self:center;margin-left:auto;font-stretch:100%;font-weight:400;font-size:.8rem;letter-spacing:0;text-transform:none;color:var(--accent-2);opacity:0;transform:translateX(-8px);transition:opacity .4s,transform .4s}
+.mt-tab.fits .fit{opacity:1;transform:none}
+.mt-tab.fits{color:var(--text)}
+.mt.picked .mt-tab:not(.fits){opacity:.45}
+@media (max-width:1024px){.rm{grid-template-columns:1fr;align-items:start}.rm-bs{justify-content:flex-start}.mt-tab .fit{display:none}}
+@media (max-width:560px){.rm-bs{display:grid;grid-template-columns:1fr 1fr}.rm-b{padding:0 .6rem}}

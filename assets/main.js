@@ -385,7 +385,7 @@ document.querySelectorAll("#contact-form .field input:not([type=checkbox]):not([
   addEventListener("scroll", () => { if (!q) { q = true; requestAnimationFrame(up); } }, { passive: true }); up(); })();
 
 /* Z: numbered labels 01-05 */
-(() => { const map = [["#servicios", "Servicios"], ["#materiales", null], ["#proyectos", null], ["#nosotros", null], ["#galeria", null], ["#contacto", null]];
+(() => { const map = [["#servicios", "Servicios"], ["#materiales", null], ["#proyectos", null], ["#nosotros", null], ["#contacto", null]];
   map.forEach(([id, label], i) => { const s = document.querySelector(id); if (!s) return; const n = String(i + 1).padStart(2, "0");
     let el = s.querySelector(".kicker, h2.small-h");
     if (!el) { const intro = s.querySelector(".intro"); if (!intro) return; el = document.createElement("p"); el.className = "kicker intro-k"; el.textContent = label; intro.prepend(el); if (window.__io) window.__io.observe(el); }
@@ -536,8 +536,10 @@ document.querySelectorAll('main img[loading="lazy"]').forEach((im) => { if (im.c
   const nav = [...form.querySelectorAll(".fs-nav button")]; let cur = 0;
   const val = (n) => form.querySelector(`input[name="${n}"]:checked`)?.value;
   const sum = () => { const t = [val("servicio"), val("espacio"), val("superficie")]; form.querySelectorAll(".fs-sum").forEach((s, i) => { s.replaceChildren("Su consulta: "); const b = document.createElement("b"); b.textContent = t.slice(0, i ? 3 : 1).filter((v) => v && v !== "No lo sé").join(" · "); s.append(b); }); };
-  const go = (i, focus) => { cur = i; steps.forEach((s, k) => { s.classList.toggle("on", k === i); s.classList.toggle("past", k < i); });
+  const wrap = form.querySelector(".fs-wrap"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches; let grow;
+  const go = (i, focus) => { const h0 = wrap.offsetHeight, moved = i !== cur; cur = i; steps.forEach((s, k) => { s.classList.toggle("on", k === i); s.classList.toggle("past", k < i); });
     nav.forEach((b, k) => { b.classList.toggle("on", k === i); b.classList.toggle("past", k < i); k === i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"); }); sum();
+    grow?.cancel(); if (moved && !calm && wrap.animate) grow = wrap.animate([{ height: h0 + "px", overflow: "clip" }, { height: wrap.offsetHeight + "px", overflow: "clip" }], { duration: 480, easing: "cubic-bezier(.2,.85,.2,1)" });
     if (focus) { const t = form.getBoundingClientRect().top; if (t < 70) scrollBy({ top: t - 100, behavior: "smooth" }); steps[i].querySelector("input, textarea").focus({ preventScroll: true }); } };
   const to = (i) => { if (i > 1 && cur < 2 && !check("f-msg")) { go(1); document.getElementById("f-msg").focus(); return; } go(i, true); };
   form.showStep = (el) => go(steps.findIndex((s) => s.contains(el)));
@@ -573,3 +575,11 @@ form.prefill = (service, text) => { const m = document.getElementById("f-msg"); 
     ref.querySelector("img").src = b.dataset.full; ref.querySelector("b").textContent = name; ref.hidden = false; lastFocus = null; closeLb();
     form.prefill(b.closest(".g-item").dataset.cat === "pvc" ? "PVC" : "Gypsum", `Me gustaría algo parecido a "${name}" (${sub}) de su galería.`); });
   const drop = () => { ref.hidden = true; if (m.value === m.dataset.auto) m.value = ""; }; ref.querySelector("button").addEventListener("click", () => { drop(); m.focus(); }); form.addEventListener("reset", () => { ref.hidden = true; }); })();
+
+/* R21-M: from the need to the material */
+(() => { const rm = document.querySelector(".rm"), mt = document.querySelector(".mt"); if (!rm) return; rm.hidden = false;
+  const tabs = [...mt.querySelectorAll(".mt-tab")], bs = [...rm.querySelectorAll(".rm-b")], out = rm.querySelector(".rm-out");
+  const names = tabs.map((t) => t.lastChild.textContent.trim()); tabs.forEach((t) => { const s = document.createElement("span"); s.className = "fit"; s.setAttribute("aria-hidden", "true"); s.textContent = "Le sirve"; t.append(s); });
+  bs.forEach((b) => b.addEventListener("click", () => { const m = b.dataset.m.split(",").map(Number); bs.forEach((x) => x.setAttribute("aria-pressed", x === b)); mt.classList.add("picked"); tabs.forEach((t, i) => t.classList.toggle("fits", m.includes(i)));
+    out.replaceChildren("Le sirve: "); m.forEach((i, k) => { if (k) out.append(" o "); const s = document.createElement("b"); s.textContent = names[i]; out.append(s); }); out.append(m.length > 1 ? ". Compare los dos abajo." : ".");
+    if (!tabs[m[0]].classList.contains("on")) tabs[m[0]].click(); })); })();
