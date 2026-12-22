@@ -36,7 +36,7 @@
 
   const names = { top: "Inicio", inicio: "Inicio", servicios: "Servicios", materiales: "Materiales", proyectos: "Proyectos",
     nosotros: "Nosotros", galeria: "Galería", contacto: "Contacto", "contact-form": "Contacto", main: "Inicio", recorrido: "Inicio" };
-  const order = ["inicio", "servicios", "materiales", "proyectos", "nosotros", "galeria", "contacto"];
+  const order = ["inicio", "servicios", "proyectos", "materiales", "nosotros", "galeria", "contacto"];
 
   const setLabel = (text, id) => {
     label.setAttribute("aria-label", text);

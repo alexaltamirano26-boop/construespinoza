@@ -386,7 +386,7 @@ document.querySelectorAll("#contact-form .field input:not([type=checkbox]):not([
   addEventListener("scroll", () => { if (!q) { q = true; requestAnimationFrame(up); } }, { passive: true }); up(); })();
 
 /* Z: numbered labels 01-05 */
-(() => { const map = [["#servicios", "Servicios"], ["#materiales", null], ["#proyectos", null], ["#nosotros", null], ["#contacto", null]];
+(() => { const map = [["#servicios", "Servicios"], ["#proyectos", null], ["#materiales", null], ["#nosotros", null], ["#contacto", null]];
   map.forEach(([id, label], i) => { const s = document.querySelector(id); if (!s) return; const n = String(i + 1).padStart(2, "0");
     let el = s.querySelector(".kicker, h2.small-h");
     if (!el) { const intro = s.querySelector(".intro"); if (!intro) return; el = document.createElement("p"); el.className = "kicker intro-k"; el.textContent = label; intro.prepend(el); if (window.__io) window.__io.observe(el); }
@@ -454,7 +454,7 @@ document.querySelectorAll(".svc[data-img]").forEach((a) => { const w = document.
     img.complete ? requestAnimationFrame(go) : img.addEventListener("load", () => requestAnimationFrame(go), { once: true }); }).observe(lb, { attributes: true, attributeFilter: ["hidden"] }); })();
 
 /* BC: nav pill follows the active section */
-(() => { const ul = document.getElementById("nav-list"); if (!ul || !matchMedia("(min-width:1025px)").matches) return;
+(() => { const ul = document.getElementById("nav-list"); if (!ul || !matchMedia("(min-width:1181px)").matches) return;
   const pill = document.createElement("li"); pill.className = "nav-pill"; pill.setAttribute("aria-hidden", "true"); ul.prepend(pill); ul.classList.add("has-pill");
   const place = () => { const a = ul.querySelector("a.active"); if (!a || a.offsetParent === null) { pill.style.opacity = 0; return; }
     pill.style.opacity = 1; pill.style.width = a.offsetWidth + "px"; pill.style.height = a.offsetHeight + "px"; pill.style.transform = `translate(${a.offsetLeft}px,${a.offsetTop}px)`; };
