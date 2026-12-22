@@ -1278,3 +1278,5 @@ body :is(.mb-quote,a:has(+.mb-quote)){font-size:.98rem;letter-spacing:0;text-tra
 /* R22-P: the photo sits beside the description, never on it */
 @media (min-width:1200px) and (hover:hover){.svc{grid-template-columns:4rem minmax(0,1.35fr) minmax(0,.9fr) 15rem}.svc-peek{width:240px}}
 @media (max-width:1199px){.svc-peek{display:none}}
+/* R22-O: privacy page */
+body :is(.btn.btn-sm,.lg-date,.lg-toc p){text-transform:none;letter-spacing:.005em;font-size:.95rem}
