@@ -6,7 +6,7 @@
    FORM_ENDPOINT: URL de un servicio de formularios (p. ej. Formspree) que reenvía a su correo.
    CONTACT_EMAIL: abre el programa de correo del visitante con el mensaje listo.
    Prioridad: FORM_ENDPOINT → WHATSAPP → CONTACT_EMAIL → Messenger. */
-const WHATSAPP = "";
+const WHATSAPP = "59322633278";
 const FORM_ENDPOINT = "";
 const CONTACT_EMAIL = "";
 const MESSENGER_URL = "https://m.me/100047026526222";
@@ -182,8 +182,9 @@ form.addEventListener("submit", async (e) => {
       status.innerHTML = 'No se pudo enviar. Llámenos al <a href="tel:+59322633278">+593 2-263-3278</a>.';
     } finally { btn.disabled = false; }
   } else if (WHATSAPP) {
+    try { navigator.clipboard.writeText(text).catch(() => {}); } catch {}
     window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text), "_blank", "noopener");
-    status.textContent = "Se abrió WhatsApp con su mensaje listo para enviar.";
+    status.innerHTML = `Se abrió WhatsApp con su mensaje listo: solo falta enviarlo. ¿No funcionó? Llámenos al <a href="tel:+59322633278">+593 2-263-3278</a> o pegue el mensaje en <a href="${MESSENGER_URL}" target="_blank" rel="noopener">Messenger</a>.`;
   } else if (CONTACT_EMAIL) {
     location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Consulta: " + d.servicio)}&body=${encodeURIComponent(text)}`;
     status.textContent = "Se abrió su programa de correo con el mensaje listo para enviar.";
@@ -584,3 +585,7 @@ form.prefill = (service, text) => { const m = document.getElementById("f-msg"); 
   bs.forEach((b) => b.addEventListener("click", () => { const m = b.dataset.m.split(",").map(Number); bs.forEach((x) => x.setAttribute("aria-pressed", x === b)); mt.classList.add("picked"); tabs.forEach((t, i) => t.classList.toggle("fits", m.includes(i)));
     out.replaceChildren("Le sirve: "); m.forEach((i, k) => { if (k) out.append(" o "); const s = document.createElement("b"); s.textContent = names[i]; out.append(s); }); out.append(m.length > 1 ? ". Compare los dos abajo." : ".");
     if (!tabs[m[0]].classList.contains("on")) tabs[m[0]].click(); })); })();
+
+/* WhatsApp button waits until the start screen is gone */
+(() => { const f = document.querySelector(".wa-float"), h = document.querySelector(".hero"); if (!f || f.hidden) return; document.documentElement.classList.add("has-wa"); let q = false;
+  const up = () => { q = false; f.classList.toggle("on", scrollY > innerHeight * .9); }; addEventListener("scroll", () => { if (!q) { q = true; requestAnimationFrame(up); } }, { passive: true }); up(); })();
